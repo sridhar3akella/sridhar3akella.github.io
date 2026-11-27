@@ -516,11 +516,11 @@ ORDER  BY impact DESC;"></code></pre>
     <a href="#top">Back to top ↑</a>
   </footer>
 
-  <!-- Little spinning record while the boop beat plays (tap to stop) -->
-  <button class="vinyl" type="button" aria-label="Music playing. Tap to stop" hidden>
-    <span class="vinyl__disc" aria-hidden="true"><i></i></span>
-    <span class="vinyl__notes" aria-hidden="true"><b>♪</b><b>♫</b><b>♪</b></span>
-  </button>
+  <!-- Spotify mini player, shown after booping the dog -->
+  <aside class="sp" aria-label="Now playing on Spotify" hidden>
+    <div class="sp__embed"><div id="sp-embed"></div></div>
+    <button class="sp__x" type="button" aria-label="Stop and close">✕</button>
+  </aside>
 
   <!-- Lightbox -->
   <div class="lb" role="dialog" aria-modal="true" aria-label="Project preview" hidden>

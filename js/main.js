@@ -121,100 +121,25 @@
 
   /* ---------- boop the dog: lights up + plays Still D.R.E. ---------- */
   var dogNose = document.querySelector('.dognose'), walker = document.querySelector('.walker');
-  var vinyl = document.querySelector('.vinyl');
-
-  /* an original laid-back G-funk loop, synthesised on the spot (no audio files) */
-  var Beat = (function () {
-    var ctx = null, master = null, timer = null, step = 0, nextT = 0, noiseBuf = null;
-    var BPM = 92, SPB = 60 / BPM / 4; // seconds per 16th
-    function hz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
-    // F minor -> Db -> Eb -> C   (roots as MIDI notes)
-    var ROOTS = [41, 37, 39, 36];
-    var CHORDS = [[65, 68, 72], [61, 65, 68], [63, 67, 70], [60, 64, 67]];
-    var BASS = { 0: 0, 3: 0, 6: 12, 8: 7, 11: 0, 14: 10 };
-    var LEAD = [[0, 84, 6, 80], [8, 82, 4, 0], [0, 79, 8, 0], [6, 82, 3, 0], [0, 80, 6, 84], [10, 77, 5, 0], [0, 79, 6, 76], [8, 76, 6, 0]];
-    function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
-    function kick(t) {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.22);
-      env(g, t, 0.004, 0.95, 0.32); o.connect(g).connect(master); o.start(t); o.stop(t + 0.4);
-    }
-    function noise(t, hp, peak, d) {
-      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      s.buffer = noiseBuf; f.type = 'highpass'; f.frequency.value = hp;
-      env(g, t, 0.002, peak, d); s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + d + 0.05);
-    }
-    function snare(t) {
-      noise(t, 1400, 0.5, 0.18);
-      var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = 190;
-      env(g, t, 0.002, 0.3, 0.1); o.connect(g).connect(master); o.start(t); o.stop(t + 0.15);
-    }
-    function bass(t, n, len) {
-      var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = 'sawtooth'; o.frequency.value = hz(n); f.type = 'lowpass'; f.frequency.value = 380; f.Q.value = 6;
-      env(g, t, 0.01, 0.42, len); o.connect(f).connect(g).connect(master); o.start(t); o.stop(t + len + 0.05);
-    }
-    function keys(t, notes) {
-      notes.forEach(function (n) {
-        [0, 4].forEach(function (det, k) {
-          var o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = k ? 'triangle' : 'sine'; o.frequency.value = hz(n); o.detune.value = det;
-          env(g, t, 0.006, 0.07, 0.45); o.connect(g).connect(master); o.start(t); o.stop(t + 0.55);
-        });
-      });
-    }
-    function lead(t, n, len, glideTo) {
-      var o = ctx.createOscillator(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(hz(n), t);
-      if (glideTo) o.frequency.exponentialRampToValueAtTime(hz(glideTo), t + len * 0.8);
-      lfo.frequency.value = 5.5; lg.gain.value = 9; lfo.connect(lg).connect(o.frequency);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.06);
-      g.gain.setValueAtTime(0.09, t + len - 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-      o.connect(g).connect(master); o.start(t); lfo.start(t); o.stop(t + len + 0.05); lfo.stop(t + len + 0.05);
-    }
-    function schedule(s, t) {
-      var bar = Math.floor(s / 16) % 4, st = s % 16, swing = (st % 2) ? SPB * 0.16 : 0;
-      t += swing;
-      if (st === 0 || st === 7 || st === 10) kick(t);
-      if (st === 4 || st === 12) snare(t);
-      if (st % 2 === 0) noise(t, 7500, st % 4 === 2 ? 0.16 : 0.09, 0.035);
-      if (BASS[st] !== undefined) bass(t, ROOTS[bar] + BASS[st], SPB * (st === 14 ? 1.6 : 2.4));
-      if (st === 2 || st === 10) keys(t, CHORDS[bar]);
-      var two = Math.floor(s / 16) % 8;
-      LEAD.forEach(function (L, idx) { if (idx === two && L[0] === st) lead(t, L[1], SPB * L[2], L[3]); });
-    }
-    function tick() {
-      while (nextT < ctx.currentTime + 0.12) { schedule(step, nextT); step++; nextT += SPB; }
-    }
-    return {
-      start: function () {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return false;
-        if (!ctx) {
-          ctx = new AC();
-          noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
-          var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-        }
-        if (ctx.state === 'suspended') ctx.resume();
-        var comp = ctx.createDynamicsCompressor();
-        master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime);
-        master.gain.exponentialRampToValueAtTime(0.6, ctx.currentTime + 0.4);
-        master.connect(comp).connect(ctx.destination);
-        step = 0; nextT = ctx.currentTime + 0.06;
-        timer = setInterval(tick, 25); tick();
-        return true;
-      },
-      stop: function () {
-        if (!ctx || !master) return;
-        clearInterval(timer); timer = null;
-        var m = master; m.gain.cancelScheduledValues(ctx.currentTime);
-        m.gain.setValueAtTime(m.gain.value || 0.6, ctx.currentTime);
-        m.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
-        setTimeout(function () { try { m.disconnect(); } catch (e) {} }, 500);
-      }
-    };
-  })();
-
+  var sp = document.querySelector('.sp');
+  var SPOTIFY_URI = 'spotify:track:503OTo2dSqe7qk76rgsbep'; // Still D.R.E. (2001)
+  var spApi = null, spCtl = null, spWanted = false;
+  function loadSpotify() {
+    if (spApi || document.getElementById('sp-api')) return;
+    window.onSpotifyIframeApiReady = function (IFrameAPI) { spApi = IFrameAPI; if (spWanted) makeSpotify(); };
+    var sc = document.createElement('script'); sc.id = 'sp-api'; sc.async = true;
+    sc.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    document.head.appendChild(sc);
+  }
+  function makeSpotify() {
+    spWanted = false;
+    if (spCtl) { spCtl.play(); return; }
+    var holder = document.getElementById('sp-embed');
+    spApi.createController(holder, { uri: SPOTIFY_URI, width: '100%', height: 80 }, function (ctl) {
+      spCtl = ctl;
+      ctl.addListener('ready', function () { ctl.play(); });
+    });
+  }
   // green sparkles (and a couple of leaves) out of the boop
   var LEAF = '<svg aria-hidden="true" viewBox="0 0 100 92"><g fill="#3f8f3a" stroke="#265c22" stroke-width=".8" stroke-linejoin="round"><path d="M50.0,70.0 L50.0,70.0 L51.7,66.9 L52.2,63.8 L54.4,60.7 L53.7,57.6 L56.2,54.4 L54.8,51.3 L57.3,48.2 L55.2,45.1 L57.4,42.0 L55.0,38.9 L56.8,35.8 L54.3,32.7 L55.5,29.6 L53.2,26.4 L53.6,23.3 L51.7,20.2 L51.3,17.1 L50.0,14.0 L50.0,11.8 L50.0,14.0 L48.7,17.1 L48.3,20.2 L46.4,23.3 L46.8,26.4 L44.5,29.6 L45.7,32.7 L43.2,35.8 L45.0,38.9 L42.6,42.0 L44.8,45.1 L42.7,48.2 L45.2,51.3 L43.8,54.4 L46.3,57.6 L45.6,60.7 L47.8,63.8 L48.3,66.9 L50.0,70.0Z"/><path d="M50.0,70.0 L50.0,70.0 L50.1,66.9 L49.1,64.4 L49.5,61.2 L47.8,59.0 L48.4,55.7 L46.1,53.9 L46.7,50.5 L43.9,49.0 L44.3,45.7 L41.2,44.4 L41.4,41.3 L38.2,39.9 L37.8,37.1 L34.8,35.6 L33.9,33.1 L31.2,31.5 L29.7,29.3 L27.4,27.5 L26.5,25.8 L27.4,27.5 L27.6,30.4 L28.6,32.9 L28.4,36.0 L30.0,38.2 L29.5,41.5 L31.6,43.4 L31.0,46.8 L33.6,48.4 L33.1,51.7 L36.0,53.2 L35.7,56.4 L38.9,57.7 L39.0,60.7 L42.1,62.1 L42.9,64.7 L45.8,66.2 L47.4,68.3 L50.0,70.0Z"/><path d="M50.0,70.0 L50.0,70.0 L52.6,68.3 L54.2,66.2 L57.1,64.7 L57.9,62.1 L61.0,60.7 L61.1,57.7 L64.3,56.4 L64.0,53.2 L66.9,51.7 L66.4,48.4 L69.0,46.8 L68.4,43.4 L70.5,41.5 L70.0,38.2 L71.6,36.0 L71.4,32.9 L72.4,30.4 L72.6,27.5 L73.5,25.8 L72.6,27.5 L70.3,29.3 L68.8,31.5 L66.1,33.1 L65.2,35.6 L62.2,37.1 L61.8,39.9 L58.6,41.3 L58.8,44.4 L55.7,45.7 L56.1,49.0 L53.3,50.5 L53.9,53.9 L51.6,55.7 L52.2,59.0 L50.5,61.2 L50.9,64.4 L49.9,66.9 L50.0,70.0Z"/><path d="M50.0,70.0 L50.0,70.0 L48.9,67.9 L47.3,66.6 L46.3,64.3 L44.3,63.6 L43.5,61.1 L41.2,60.8 L40.3,58.3 L37.9,58.4 L36.9,56.0 L34.3,56.3 L33.2,54.2 L30.6,54.5 L29.3,52.8 L26.7,53.0 L25.1,51.7 L22.8,51.6 L20.9,50.8 L18.7,50.4 L17.4,49.6 L18.7,50.4 L19.9,52.3 L21.5,53.6 L22.6,55.7 L24.5,56.6 L25.4,58.9 L27.6,59.4 L28.5,61.8 L30.8,61.9 L31.7,64.4 L34.3,64.2 L35.3,66.4 L37.9,66.1 L39.1,68.0 L41.7,67.7 L43.3,69.2 L45.8,69.0 L47.7,69.9 L50.0,70.0Z"/><path d="M50.0,70.0 L50.0,70.0 L52.3,69.9 L54.2,69.0 L56.7,69.2 L58.3,67.7 L60.9,68.0 L62.1,66.1 L64.7,66.4 L65.7,64.2 L68.3,64.4 L69.2,61.9 L71.5,61.8 L72.4,59.4 L74.6,58.9 L75.5,56.6 L77.4,55.7 L78.5,53.6 L80.1,52.3 L81.3,50.4 L82.6,49.6 L81.3,50.4 L79.1,50.8 L77.2,51.6 L74.9,51.7 L73.3,53.0 L70.7,52.8 L69.4,54.5 L66.8,54.2 L65.7,56.3 L63.1,56.0 L62.1,58.4 L59.7,58.3 L58.8,60.8 L56.5,61.1 L55.7,63.6 L53.7,64.3 L52.7,66.6 L51.1,67.9 L50.0,70.0Z"/><path d="M50.0,70.0 L50.0,70.0 L48.7,69.2 L47.5,68.9 L46.2,67.9 L44.9,68.1 L43.7,66.9 L42.3,67.5 L41.1,66.3 L39.7,67.1 L38.5,66.1 L37.1,67.0 L35.9,66.1 L34.5,67.1 L33.2,66.5 L31.8,67.4 L30.6,67.1 L29.2,67.8 L27.9,67.9 L26.5,68.4 L25.6,68.3 L26.5,68.4 L27.8,69.0 L29.1,69.3 L30.3,70.1 L31.7,70.1 L32.9,71.1 L34.2,70.7 L35.5,71.8 L36.8,71.2 L38.1,72.3 L39.4,71.4 L40.7,72.4 L42.0,71.4 L43.3,72.2 L44.7,71.2 L46.0,71.6 L47.3,70.7 L48.6,70.6 L50.0,70.0Z"/><path d="M50.0,70.0 L50.0,70.0 L51.4,70.6 L52.7,70.7 L54.0,71.6 L55.3,71.2 L56.7,72.2 L58.0,71.4 L59.3,72.4 L60.6,71.4 L61.9,72.3 L63.2,71.2 L64.5,71.8 L65.8,70.7 L67.1,71.1 L68.3,70.1 L69.7,70.1 L70.9,69.3 L72.2,69.0 L73.5,68.4 L74.4,68.3 L73.5,68.4 L72.1,67.9 L70.8,67.8 L69.4,67.1 L68.2,67.4 L66.8,66.5 L65.5,67.1 L64.1,66.1 L62.9,67.0 L61.5,66.1 L60.3,67.1 L58.9,66.3 L57.7,67.5 L56.3,66.9 L55.1,68.1 L53.8,67.9 L52.5,68.9 L51.3,69.2 L50.0,70.0Z"/></g><g stroke="#7cc46c" stroke-width=".7" opacity=".8"><path d="M50,70 L50.0,19.6"/><path d="M50,70 L29.7,31.7"/><path d="M50,70 L70.3,31.7"/><path d="M50,70 L21.8,52.4"/><path d="M50,70 L78.2,52.4"/><path d="M50,70 L28.9,68.5"/><path d="M50,70 L71.1,68.5"/></g><path d="M50,70 L50,90" stroke="#265c22" stroke-width="2.2" stroke-linecap="round"/></svg>';
   var GREENS = ['#7bd389', '#4fbf6b', '#a8e6a1', '#3fa35a', '#c8f2b0'];
@@ -245,18 +170,21 @@
 
   function stopDre() {
     walker.classList.remove('lit'); dogNose.setAttribute('aria-pressed', 'false');
-    Beat.stop();
-    vinyl.classList.remove('show'); setTimeout(function () { if (!vinyl.classList.contains('show')) vinyl.hidden = true; }, 400);
+    spWanted = false;
+    if (spCtl) { try { spCtl.pause(); } catch (e) {} }
+    sp.classList.remove('show'); setTimeout(function () { if (!sp.classList.contains('show')) sp.hidden = true; }, 400);
   }
   function startDre() {
     walker.classList.add('lit'); dogNose.setAttribute('aria-pressed', 'true');
-    if (Beat.start()) { vinyl.hidden = false; requestAnimationFrame(function () { vinyl.classList.add('show'); }); }
+    sp.hidden = false; requestAnimationFrame(function () { sp.classList.add('show'); });
+    if (spApi) makeSpotify(); else { spWanted = true; loadSpotify(); }
   }
-  if (dogNose && walker && vinyl) {
+  if (dogNose && walker && sp) {
     dogNose.addEventListener('click', function () {
       if (walker.classList.contains('lit')) stopDre(); else { startDre(); greenBurst(dogNose.getBoundingClientRect()); }
     });
-    vinyl.addEventListener('click', stopDre);
+    sp.querySelector('.sp__x').addEventListener('click', stopDre);
+    setTimeout(loadSpotify, 4000); // load Spotify's player quietly so a boop starts fast
   }
 
   /* ---------- rotating role ---------- */

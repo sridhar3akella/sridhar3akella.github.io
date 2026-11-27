@@ -851,3 +851,19 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 @keyframes note { 0% { opacity: 0; transform: translate(0, 0) rotate(-10deg); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(18px, -38px) rotate(14deg); } }
 @media (hover: hover) { .vinyl:hover .vinyl__disc { animation-duration: .9s; } }
 @media (prefers-reduced-motion: reduce) { .vinyl__disc, .vinyl__notes b { animation: none !important; } .vinyl__notes b { opacity: 1; } }
+
+/* Spotify mini player */
+.sp {
+  position: fixed; z-index: 120; left: 16px; bottom: 16px; width: min(340px, calc(100vw - 32px));
+  border-radius: 12px; overflow: visible;
+  opacity: 0; transform: translateY(14px); transition: opacity .35s var(--ease), transform .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.sp[hidden] { display: none; }
+.sp.show { opacity: 1; transform: none; }
+.sp__embed { height: 80px; border-radius: 12px; overflow: hidden; box-shadow: 3px 3px 0 var(--accent), 0 16px 32px -18px rgba(0,0,0,.55); background: #282828; }
+.sp__embed iframe { display: block; width: 100%; height: 80px; border: 0; }
+.sp__x {
+  position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--ink); color: var(--on-ink); font-size: 10px; box-shadow: 0 0 0 2px var(--bg);
+}
+@media (max-width: 640px) { .sp { left: 10px; bottom: 10px; width: calc(100vw - 20px); } }
