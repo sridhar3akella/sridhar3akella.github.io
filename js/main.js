@@ -152,22 +152,60 @@
     }
     setTimeout(function () { layer.remove(); }, 5600);
   }
+  var ytPlayer = null, ytReady = false, ytWanted = false, soundBtn = np && np.querySelector('.np__sound');
+  function loadYT() {
+    if (window.YT && window.YT.Player) { ytReady = true; return; }
+    if (document.getElementById('yt-api')) return;
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () { ytReady = true; if (prev) prev(); if (ytWanted) makePlayer(); };
+    var sc = document.createElement('script'); sc.id = 'yt-api'; sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true;
+    document.head.appendChild(sc);
+  }
+  function showSound(on) { if (soundBtn) soundBtn.hidden = !on; }
+  function makePlayer() {
+    ytWanted = false;
+    npFrame.innerHTML = '<div id="ytp"></div>';
+    ytPlayer = new window.YT.Player('ytp', {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: STILL_DRE,
+      playerVars: { autoplay: 1, start: 33, playsinline: 1, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: function (e) {
+          e.target.unMute(); e.target.setVolume(100); e.target.playVideo();
+          // if the browser refused sound-on autoplay (Safari, iPhone), play muted and offer one tap for sound
+          setTimeout(function () {
+            if (!ytPlayer || !ytPlayer.getPlayerState) return;
+            var st = ytPlayer.getPlayerState();
+            if (st !== 1 && st !== 3) { ytPlayer.mute(); ytPlayer.playVideo(); showSound(true); }
+            else if (ytPlayer.isMuted && ytPlayer.isMuted()) showSound(true);
+          }, 1200);
+        },
+        onStateChange: function (e) {
+          if (e.data === 1 && ytPlayer.isMuted && !ytPlayer.isMuted()) showSound(false);
+        }
+      }
+    });
+  }
   function stopDre() {
     walker.classList.remove('lit'); dogNose.setAttribute('aria-pressed', 'false');
-    np.classList.remove('show');
-    setTimeout(function () { npFrame.innerHTML = ''; np.hidden = true; }, 400);
+    np.classList.remove('show'); showSound(false); ytWanted = false;
+    setTimeout(function () {
+      if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch (e) {} }
+      ytPlayer = null; npFrame.innerHTML = ''; np.hidden = true;
+    }, 400);
   }
   function startDre() {
     walker.classList.add('lit'); dogNose.setAttribute('aria-pressed', 'true');
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + STILL_DRE + '?autoplay=1&start=33&playsinline=1&rel=0&modestbranding=1';
-    f.title = 'Still D.R.E. — Dr. Dre ft. Snoop Dogg';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture';
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    npFrame.innerHTML = ''; npFrame.appendChild(f);
     np.hidden = false;
     requestAnimationFrame(function () { np.classList.add('show'); });
+    if (ytReady) makePlayer(); else { ytWanted = true; loadYT(); }
   }
+  if (soundBtn) soundBtn.addEventListener('click', function () {
+    if (!ytPlayer) return;
+    ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo(); showSound(false);
+  });
+  // fetch YouTube's player script quietly after the page has settled, so a boop starts instantly
+  setTimeout(loadYT, 4000);
   if (dogNose && walker && np) {
     dogNose.addEventListener('click', function () {
       if (walker.classList.contains('lit')) stopDre(); else { startDre(); haze(dogNose.getBoundingClientRect()); }

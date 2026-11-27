@@ -813,3 +813,7 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
   20% { opacity: .9; }
   100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1); }
 }
+.np__sound { flex: none; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 11.5px/1 var(--sans); animation: pulse 1.4s ease-in-out infinite; }
+.np__sound[hidden] { display: none; }
+.np__sound:not([hidden]) ~ .np__yt { display: none; }
+.np__frame > div, .np__frame iframe { width: 100%; height: 100%; display: block; }
