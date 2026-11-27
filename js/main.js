@@ -131,14 +131,14 @@
     var layer = document.createElement('div');
     layer.className = 'haze';
     document.body.appendChild(layer);
-    for (var i = 0; i < 14; i++) {
+    for (var i = 0; i < 18; i++) {
       var p = document.createElement('span');
       p.className = 'puff';
       var s = 70 + Math.random() * 110;
       p.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + s + 'px;height:' + s + 'px;' +
         '--dx:' + ((Math.random() - 0.3) * 320).toFixed(0) + 'px;--dy:' + (-80 - Math.random() * 260).toFixed(0) + 'px;' +
         '--dl:' + (i * 90 + Math.random() * 120).toFixed(0) + 'ms;--t:' + (2.6 + Math.random() * 1.6).toFixed(2) + 's;' +
-        '--o:' + (0.35 + Math.random() * 0.3).toFixed(2);
+        '--o:' + (0.5 + Math.random() * 0.35).toFixed(2);
       layer.appendChild(p);
     }
     for (var k = 0; k < 5; k++) {
@@ -147,7 +147,7 @@
       l.innerHTML = LEAF;
       l.style.cssText = 'left:' + (cx + (Math.random() - 0.5) * 60) + 'px;top:' + cy + 'px;' +
         '--dx:' + ((Math.random() - 0.4) * 260).toFixed(0) + 'px;--dy:' + (-140 - Math.random() * 220).toFixed(0) + 'px;' +
-        '--r:' + ((Math.random() - 0.5) * 300).toFixed(0) + 'deg;--dl:' + (300 + k * 220).toFixed(0) + 'ms;--sz:' + (18 + Math.random() * 12).toFixed(0) + 'px';
+        '--r:' + ((Math.random() - 0.5) * 300).toFixed(0) + 'deg;--dl:' + (300 + k * 220).toFixed(0) + 'ms;--sz:' + (24 + Math.random() * 14).toFixed(0) + 'px';
       layer.appendChild(l);
     }
     setTimeout(function () { layer.remove(); }, 5600);
