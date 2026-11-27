@@ -123,6 +123,35 @@
   var STILL_DRE = '_CL6n0FJZpk'; // official video on Dr. Dre's channel
   var dogNose = document.querySelector('.dognose'), walker = document.querySelector('.walker');
   var np = document.querySelector('.np'), npFrame = np && np.querySelector('.np__frame');
+  // a green haze rolling out of the boop, with a few leaves drifting through it
+  var LEAF = '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#4f8a3c" stroke="#2f5a22" stroke-width=".6"><path d="M20 36 C19 26 19 16 20 4 C21 16 21 26 20 36Z"/><path d="M20 30 C15 24 9 20 3 19 C10 18 16 22 20 30Z"/><path d="M20 30 C25 24 31 20 37 19 C30 18 24 22 20 30Z"/><path d="M20 32 C14 28 8 30 4 31 C10 27 16 27 20 32Z"/><path d="M20 32 C26 28 32 30 36 31 C30 27 24 27 20 32Z"/><path d="M20 26 C16 18 14 12 13 6 C17 12 19 18 20 26Z"/><path d="M20 26 C24 18 26 12 27 6 C23 12 21 18 20 26Z"/></g><path d="M20 30v8" stroke="#2f5a22" stroke-width="1.2"/></svg>';
+  function haze(r) {
+    if (reduce) return;
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var layer = document.createElement('div');
+    layer.className = 'haze';
+    document.body.appendChild(layer);
+    for (var i = 0; i < 14; i++) {
+      var p = document.createElement('span');
+      p.className = 'puff';
+      var s = 70 + Math.random() * 110;
+      p.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + s + 'px;height:' + s + 'px;' +
+        '--dx:' + ((Math.random() - 0.3) * 320).toFixed(0) + 'px;--dy:' + (-80 - Math.random() * 260).toFixed(0) + 'px;' +
+        '--dl:' + (i * 90 + Math.random() * 120).toFixed(0) + 'ms;--t:' + (2.6 + Math.random() * 1.6).toFixed(2) + 's;' +
+        '--o:' + (0.35 + Math.random() * 0.3).toFixed(2);
+      layer.appendChild(p);
+    }
+    for (var k = 0; k < 5; k++) {
+      var l = document.createElement('span');
+      l.className = 'leafy';
+      l.innerHTML = LEAF;
+      l.style.cssText = 'left:' + (cx + (Math.random() - 0.5) * 60) + 'px;top:' + cy + 'px;' +
+        '--dx:' + ((Math.random() - 0.4) * 260).toFixed(0) + 'px;--dy:' + (-140 - Math.random() * 220).toFixed(0) + 'px;' +
+        '--r:' + ((Math.random() - 0.5) * 300).toFixed(0) + 'deg;--dl:' + (300 + k * 220).toFixed(0) + 'ms;--sz:' + (18 + Math.random() * 12).toFixed(0) + 'px';
+      layer.appendChild(l);
+    }
+    setTimeout(function () { layer.remove(); }, 5600);
+  }
   function stopDre() {
     walker.classList.remove('lit'); dogNose.setAttribute('aria-pressed', 'false');
     np.classList.remove('show');
@@ -141,14 +170,9 @@
   }
   if (dogNose && walker && np) {
     dogNose.addEventListener('click', function () {
-      dogNose.classList.remove('hint');
-      if (walker.classList.contains('lit')) stopDre(); else startDre();
+      if (walker.classList.contains('lit')) stopDre(); else { startDre(); haze(dogNose.getBoundingClientRect()); }
     });
     np.querySelector('.np__x').addEventListener('click', stopDre);
-    if (!reduce) {
-      setTimeout(function () { dogNose.classList.add('hint'); }, 7000);
-      setTimeout(function () { dogNose.classList.remove('hint'); }, 11000);
-    }
   }
 
   /* ---------- new website alert ---------- */
