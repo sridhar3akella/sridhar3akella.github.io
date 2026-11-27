@@ -120,106 +120,143 @@
   }
 
   /* ---------- boop the dog: lights up + plays Still D.R.E. ---------- */
-  var STILL_DRE = '_CL6n0FJZpk'; // official video on Dr. Dre's channel
   var dogNose = document.querySelector('.dognose'), walker = document.querySelector('.walker');
-  var np = document.querySelector('.np'), npFrame = np && np.querySelector('.np__frame');
-  // a green haze rolling out of the boop, with a few leaves drifting through it
+  var vinyl = document.querySelector('.vinyl');
+
+  /* an original laid-back G-funk loop, synthesised on the spot (no audio files) */
+  var Beat = (function () {
+    var ctx = null, master = null, timer = null, step = 0, nextT = 0, noiseBuf = null;
+    var BPM = 92, SPB = 60 / BPM / 4; // seconds per 16th
+    function hz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+    // F minor -> Db -> Eb -> C   (roots as MIDI notes)
+    var ROOTS = [41, 37, 39, 36];
+    var CHORDS = [[65, 68, 72], [61, 65, 68], [63, 67, 70], [60, 64, 67]];
+    var BASS = { 0: 0, 3: 0, 6: 12, 8: 7, 11: 0, 14: 10 };
+    var LEAD = [[0, 84, 6, 80], [8, 82, 4, 0], [0, 79, 8, 0], [6, 82, 3, 0], [0, 80, 6, 84], [10, 77, 5, 0], [0, 79, 6, 76], [8, 76, 6, 0]];
+    function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+    function kick(t) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.22);
+      env(g, t, 0.004, 0.95, 0.32); o.connect(g).connect(master); o.start(t); o.stop(t + 0.4);
+    }
+    function noise(t, hp, peak, d) {
+      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = noiseBuf; f.type = 'highpass'; f.frequency.value = hp;
+      env(g, t, 0.002, peak, d); s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + d + 0.05);
+    }
+    function snare(t) {
+      noise(t, 1400, 0.5, 0.18);
+      var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = 190;
+      env(g, t, 0.002, 0.3, 0.1); o.connect(g).connect(master); o.start(t); o.stop(t + 0.15);
+    }
+    function bass(t, n, len) {
+      var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = 'sawtooth'; o.frequency.value = hz(n); f.type = 'lowpass'; f.frequency.value = 380; f.Q.value = 6;
+      env(g, t, 0.01, 0.42, len); o.connect(f).connect(g).connect(master); o.start(t); o.stop(t + len + 0.05);
+    }
+    function keys(t, notes) {
+      notes.forEach(function (n) {
+        [0, 4].forEach(function (det, k) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = k ? 'triangle' : 'sine'; o.frequency.value = hz(n); o.detune.value = det;
+          env(g, t, 0.006, 0.07, 0.45); o.connect(g).connect(master); o.start(t); o.stop(t + 0.55);
+        });
+      });
+    }
+    function lead(t, n, len, glideTo) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(hz(n), t);
+      if (glideTo) o.frequency.exponentialRampToValueAtTime(hz(glideTo), t + len * 0.8);
+      lfo.frequency.value = 5.5; lg.gain.value = 9; lfo.connect(lg).connect(o.frequency);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.06);
+      g.gain.setValueAtTime(0.09, t + len - 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g).connect(master); o.start(t); lfo.start(t); o.stop(t + len + 0.05); lfo.stop(t + len + 0.05);
+    }
+    function schedule(s, t) {
+      var bar = Math.floor(s / 16) % 4, st = s % 16, swing = (st % 2) ? SPB * 0.16 : 0;
+      t += swing;
+      if (st === 0 || st === 7 || st === 10) kick(t);
+      if (st === 4 || st === 12) snare(t);
+      if (st % 2 === 0) noise(t, 7500, st % 4 === 2 ? 0.16 : 0.09, 0.035);
+      if (BASS[st] !== undefined) bass(t, ROOTS[bar] + BASS[st], SPB * (st === 14 ? 1.6 : 2.4));
+      if (st === 2 || st === 10) keys(t, CHORDS[bar]);
+      var two = Math.floor(s / 16) % 8;
+      LEAD.forEach(function (L, idx) { if (idx === two && L[0] === st) lead(t, L[1], SPB * L[2], L[3]); });
+    }
+    function tick() {
+      while (nextT < ctx.currentTime + 0.12) { schedule(step, nextT); step++; nextT += SPB; }
+    }
+    return {
+      start: function () {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        if (!ctx) {
+          ctx = new AC();
+          noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+          var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        var comp = ctx.createDynamicsCompressor();
+        master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.6, ctx.currentTime + 0.4);
+        master.connect(comp).connect(ctx.destination);
+        step = 0; nextT = ctx.currentTime + 0.06;
+        timer = setInterval(tick, 25); tick();
+        return true;
+      },
+      stop: function () {
+        if (!ctx || !master) return;
+        clearInterval(timer); timer = null;
+        var m = master; m.gain.cancelScheduledValues(ctx.currentTime);
+        m.gain.setValueAtTime(m.gain.value || 0.6, ctx.currentTime);
+        m.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+        setTimeout(function () { try { m.disconnect(); } catch (e) {} }, 500);
+      }
+    };
+  })();
+
+  // green sparkles (and a couple of leaves) out of the boop
   var LEAF = '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#4f8a3c" stroke="#2f5a22" stroke-width=".6"><path d="M20 36 C19 26 19 16 20 4 C21 16 21 26 20 36Z"/><path d="M20 30 C15 24 9 20 3 19 C10 18 16 22 20 30Z"/><path d="M20 30 C25 24 31 20 37 19 C30 18 24 22 20 30Z"/><path d="M20 32 C14 28 8 30 4 31 C10 27 16 27 20 32Z"/><path d="M20 32 C26 28 32 30 36 31 C30 27 24 27 20 32Z"/><path d="M20 26 C16 18 14 12 13 6 C17 12 19 18 20 26Z"/><path d="M20 26 C24 18 26 12 27 6 C23 12 21 18 20 26Z"/></g><path d="M20 30v8" stroke="#2f5a22" stroke-width="1.2"/></svg>';
-  function haze(r) {
+  var GREENS = ['#7bd389', '#4fbf6b', '#a8e6a1', '#3fa35a', '#c8f2b0'];
+  function greenBurst(r) {
     if (reduce) return;
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    var layer = document.createElement('div');
-    layer.className = 'haze';
-    document.body.appendChild(layer);
-    for (var i = 0; i < 15; i++) {
-      var p = document.createElement('span');
-      p.className = 'puff';
-      var s = 70 + Math.random() * 110;
-      p.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + s + 'px;height:' + s + 'px;' +
-        '--dx:' + ((Math.random() - 0.3) * 320).toFixed(0) + 'px;--dy:' + (-80 - Math.random() * 260).toFixed(0) + 'px;' +
-        '--dl:' + (i * 90 + Math.random() * 120).toFixed(0) + 'ms;--t:' + (2.6 + Math.random() * 1.6).toFixed(2) + 's;' +
-        '--o:' + (0.42 + Math.random() * 0.3).toFixed(2);
+    var layer = document.createElement('div'); layer.className = 'haze'; document.body.appendChild(layer);
+    for (var i = 0; i < 4; i++) {
+      var p = document.createElement('span'); p.className = 'puff'; var s = 80 + Math.random() * 70;
+      p.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + s + 'px;height:' + s + 'px;--dx:' + ((Math.random() - 0.3) * 160).toFixed(0) + 'px;--dy:' + (-60 - Math.random() * 120).toFixed(0) + 'px;--dl:' + (i * 120) + 'ms;--t:2.6s;--o:.22';
       layer.appendChild(p);
     }
-    for (var k = 0; k < 3; k++) {
-      var l = document.createElement('span');
-      l.className = 'leafy';
-      l.innerHTML = LEAF;
-      l.style.cssText = 'left:' + (cx + (Math.random() - 0.5) * 60) + 'px;top:' + cy + 'px;' +
-        '--dx:' + ((Math.random() - 0.4) * 260).toFixed(0) + 'px;--dy:' + (-140 - Math.random() * 220).toFixed(0) + 'px;' +
-        '--r:' + ((Math.random() - 0.5) * 300).toFixed(0) + 'deg;--dl:' + (300 + k * 220).toFixed(0) + 'ms;--sz:' + (24 + Math.random() * 14).toFixed(0) + 'px';
+    for (var k = 0; k < 26; k++) {
+      var sp = document.createElement('span'); sp.className = 'gspark';
+      sp.textContent = Math.random() > 0.3 ? '✦' : '•';
+      var ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3, dist = 50 + Math.random() * 150;
+      sp.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;color:' + GREENS[(Math.random() * GREENS.length) | 0] +
+        ';--dx:' + (Math.cos(ang) * dist).toFixed(0) + 'px;--dy:' + (Math.sin(ang) * dist).toFixed(0) + 'px;--sz:' + (9 + Math.random() * 13).toFixed(0) + 'px;--dl:' + (Math.random() * 260).toFixed(0) + 'ms;--rot:' + ((Math.random() - 0.5) * 240).toFixed(0) + 'deg';
+      layer.appendChild(sp);
+    }
+    for (var q = 0; q < 2; q++) {
+      var l = document.createElement('span'); l.className = 'leafy'; l.innerHTML = LEAF;
+      l.style.cssText = 'left:' + (cx + (Math.random() - 0.5) * 50) + 'px;top:' + cy + 'px;--dx:' + ((Math.random() - 0.4) * 200).toFixed(0) + 'px;--dy:' + (-120 - Math.random() * 160).toFixed(0) + 'px;--r:' + ((Math.random() - 0.5) * 300).toFixed(0) + 'deg;--dl:' + (250 + q * 260) + 'ms;--sz:' + (22 + Math.random() * 10).toFixed(0) + 'px';
       layer.appendChild(l);
     }
-    setTimeout(function () { layer.remove(); }, 5600);
+    setTimeout(function () { layer.remove(); }, 4200);
   }
-  var ytPlayer = null, ytReady = false, ytWanted = false, soundBtn = np && np.querySelector('.np__sound');
-  function loadYT() {
-    if (window.YT && window.YT.Player) { ytReady = true; return; }
-    if (document.getElementById('yt-api')) return;
-    var prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = function () { ytReady = true; if (prev) prev(); if (ytWanted) makePlayer(); };
-    var sc = document.createElement('script'); sc.id = 'yt-api'; sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true;
-    document.head.appendChild(sc);
-  }
-  function showSound(on) { if (soundBtn) soundBtn.hidden = !on; }
-  function makePlayer() {
-    ytWanted = false;
-    npFrame.innerHTML = '<div id="ytp"></div>';
-    ytPlayer = new window.YT.Player('ytp', {
-      host: 'https://www.youtube-nocookie.com',
-      videoId: STILL_DRE,
-      playerVars: { autoplay: 1, start: 33, playsinline: 1, rel: 0, modestbranding: 1 },
-      events: {
-        onReady: function (e) {
-          e.target.unMute(); e.target.setVolume(100); e.target.playVideo();
-          // if the browser refused sound-on autoplay (Safari, iPhone), play muted and offer one tap for sound
-          setTimeout(function () {
-            if (!ytPlayer || !ytPlayer.getPlayerState) return;
-            var st = ytPlayer.getPlayerState();
-            if (st !== 1 && st !== 3) { ytPlayer.mute(); ytPlayer.playVideo(); showSound(true); }
-            else if (ytPlayer.isMuted && ytPlayer.isMuted()) showSound(true);
-          }, 1200);
-        },
-        onStateChange: function (e) {
-          if (e.data === 1 && ytPlayer.isMuted && !ytPlayer.isMuted()) showSound(false);
-        }
-      }
-    });
-  }
+
   function stopDre() {
     walker.classList.remove('lit'); dogNose.setAttribute('aria-pressed', 'false');
-    np.classList.remove('show'); showSound(false); ytWanted = false;
-    setTimeout(function () {
-      if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch (e) {} }
-      ytPlayer = null; npFrame.innerHTML = ''; np.hidden = true;
-    }, 400);
+    Beat.stop();
+    vinyl.classList.remove('show'); setTimeout(function () { if (!vinyl.classList.contains('show')) vinyl.hidden = true; }, 400);
   }
   function startDre() {
     walker.classList.add('lit'); dogNose.setAttribute('aria-pressed', 'true');
-    np.hidden = false;
-    requestAnimationFrame(function () { np.classList.add('show'); });
-    if (ytReady) makePlayer(); else { ytWanted = true; loadYT(); }
+    if (Beat.start()) { vinyl.hidden = false; requestAnimationFrame(function () { vinyl.classList.add('show'); }); }
   }
-  if (soundBtn) soundBtn.addEventListener('click', function () {
-    if (!ytPlayer) return;
-    ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo(); showSound(false);
-  });
-  // fetch YouTube's player script quietly after the page has settled, so a boop starts instantly
-  setTimeout(loadYT, 4000);
-  if (dogNose && walker && np) {
+  if (dogNose && walker && vinyl) {
     dogNose.addEventListener('click', function () {
-      if (walker.classList.contains('lit')) stopDre(); else { startDre(); haze(dogNose.getBoundingClientRect()); }
+      if (walker.classList.contains('lit')) stopDre(); else { startDre(); greenBurst(dogNose.getBoundingClientRect()); }
     });
-    np.querySelector('.np__x').addEventListener('click', stopDre);
-  }
-
-  /* ---------- new website alert ---------- */
-  var alertEl = document.querySelector('.alert');
-  if (alertEl) {
-    var hideAlert = function () { alertEl.classList.remove('show'); };
-    setTimeout(function () { alertEl.classList.add('show'); }, reduce ? 300 : 1500);
-    var alertT = setTimeout(hideAlert, 7000);
-    alertEl.querySelector('.alert__x').addEventListener('click', function () { clearTimeout(alertT); hideAlert(); });
+    vinyl.addEventListener('click', stopDre);
   }
 
   /* ---------- rotating role ---------- */

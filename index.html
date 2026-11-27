@@ -37,11 +37,6 @@
 <body>
   <div class="paper" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
-  <div class="alert" role="status">
-    <span class="alert__dot"></span>
-    <span>Repainted. Same guy.</span>
-    <button class="alert__x" type="button" aria-label="Dismiss">✕</button>
-  </div>
 
   <header class="nav">
     <a href="#top" class="brand" aria-label="Sridhar Akella, home">
@@ -521,17 +516,11 @@ ORDER  BY impact DESC;"></code></pre>
     <a href="#top">Back to top ↑</a>
   </footer>
 
-  <!-- Now playing (shown after booping the dog's nose) -->
-  <aside class="np" aria-label="Now playing" hidden>
-    <div class="np__frame"></div>
-    <div class="np__meta">
-      <span class="np__eq" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="np__title"><b>Still D.R.E.</b> Dr. Dre ft. Snoop Dogg</span>
-      <button class="np__sound" type="button" hidden>🔊 Tap for sound</button>
-      <a class="np__yt" href="https://www.youtube.com/results?search_query=Dr.+Dre+Still+D.R.E.+ft.+Snoop+Dogg" target="_blank" rel="noopener">YouTube ↗</a>
-      <button class="np__x" type="button" aria-label="Stop and close">✕</button>
-    </div>
-  </aside>
+  <!-- Little spinning record while the boop beat plays (tap to stop) -->
+  <button class="vinyl" type="button" aria-label="Music playing. Tap to stop" hidden>
+    <span class="vinyl__disc" aria-hidden="true"><i></i></span>
+    <span class="vinyl__notes" aria-hidden="true"><b>♪</b><b>♫</b><b>♪</b></span>
+  </button>
 
   <!-- Lightbox -->
   <div class="lb" role="dialog" aria-modal="true" aria-label="Project preview" hidden>
