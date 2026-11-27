@@ -37,6 +37,11 @@
 <body>
   <div class="paper" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="alert" role="status">
+    <span class="alert__dot"></span>
+    <span><b>New website alert!</b> Fresh paint, same guy.</span>
+    <button class="alert__x" type="button" aria-label="Dismiss">✕</button>
+  </div>
 
   <header class="nav">
     <a href="#top" class="brand" aria-label="Sridhar Akella, home">
@@ -81,7 +86,7 @@
       <figure class="panel rv" aria-label="Career chart with an illustration of Sridhar walking his golden retriever">
         <figcaption class="panel__head">
           <span><b>Career</b> · 2017 — 2026</span>
-          <span class="panel__right"><button class="rainbtn" type="button" aria-label="Change what's falling" title="Change what's falling"><i></i></button><span class="up">▲ Compounding</span></span>
+          <span class="panel__right"><span class="psst" aria-hidden="true">psst</span><button class="rainbtn" type="button" aria-label="Change what's falling" title="Change what's falling"><i></i></button><span class="up">▲ Compounding</span></span>
         </figcaption>
         <div class="panel__body">
           <svg class="chart" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true">
@@ -96,17 +101,17 @@
               <line x1="0" y1="230" x2="600" y2="230"/><line x1="0" y1="310" x2="600" y2="310"/>
               <line x1="0" y1="390" x2="600" y2="390"/>
             </g>
-            <path class="chart__area" d="M0,370 L60,352 L120,340 L170,318 L230,300 L290,262 L330,270 L380,228 L430,236 L470,196 L520,170 L560,128 L600,96 L600,420 L0,420 Z" fill="url(#area)"/>
-            <path class="chart__line" pathLength="1" d="M0,370 L60,352 L120,340 L170,318 L230,300 L290,262 L330,270 L380,228 L430,236 L470,196 L520,170 L560,128 L600,96"/>
+            <path class="chart__area" d="M0,370 L60,352 L120,340 L170,318 L230,300 L290,262 L330,270 L380,228 L430,236 L470,196 L520,170 L560,128 L588,100 L588,420 L0,420 Z" fill="url(#area)"/>
+            <path class="chart__line" pathLength="1" d="M0,370 L60,352 L120,340 L170,318 L230,300 L290,262 L330,270 L380,228 L430,236 L470,196 L520,170 L560,128 L588,100"/>
             <g class="chart__pts">
               <circle cx="60" cy="352" r="4"/><circle cx="170" cy="318" r="4"/><circle cx="290" cy="262" r="4"/>
-              <circle cx="380" cy="228" r="4"/><circle cx="470" cy="196" r="4"/><circle cx="600" cy="96" r="5"/>
+              <circle cx="380" cy="228" r="4"/><circle cx="470" cy="196" r="4"/><circle cx="588" cy="100" r="5"/>
             </g>
           </svg>
           <ul class="chart__tags" aria-hidden="true">
             <li style="--x:63%;--y:54%">'22 CBA</li>
             <li style="--x:78%;--y:47%">'23 MSBA</li>
-            <li style="--x:96%;--y:22%" class="hot">'26 Analytics Lead</li>
+            <li style="--x:94%;--y:23%" class="hot">'26 Analytics Lead</li>
           </ul>
                     <img class="sprite" src="assets/sprite.webp"
                srcset="assets/sprite-520.webp 520w, assets/sprite.webp 820w"
@@ -442,7 +447,7 @@ ORDER  BY impact DESC;"></code></pre>
         <article class="rating rv">
           <div class="rating__top">
             <img src="assets/ref-mom.webp" alt="" width="200" height="200" loading="lazy">
-            <div><h3>My Mom</h3><p>Mother · Coverage since day one</p></div>
+            <div><h3>My Mom</h3><p>Mother · Coverage since my Day 1</p></div>
             <span class="rating__badge buy">Strong buy</span>
           </div>
           <blockquote>“Sridhar is really the best. There is nothing he can't do.”</blockquote>

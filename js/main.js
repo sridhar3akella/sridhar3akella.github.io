@@ -72,16 +72,32 @@
     var next = ORDER[(ORDER.indexOf(kind) + 1) % ORDER.length];
     rainBtn.style.setProperty('--img', KINDS[next]);
   }
+  var psst = document.querySelector('.psst');
   if (rainEl && rainBtn) {
     buildRain(); setBtn();
+    // a little nudge so people find it (works on phones, which have no hover)
+    if (psst && !reduce) {
+      setTimeout(function () { psst.classList.add('show'); }, 3800);
+      setTimeout(function () { psst.classList.remove('show'); }, 7800);
+    }
     rainBtn.addEventListener('click', function () {
       kind = ORDER[(ORDER.indexOf(kind) + 1) % ORDER.length];
       try { localStorage.setItem('sa-rain', kind); } catch (e) {}
       rainEl.classList.add('swap');
+      if (psst) psst.classList.remove('show');
       setTimeout(function () { buildRain(); rainEl.classList.remove('swap'); setBtn(); }, 350);
     });
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { rainEl.style.setProperty('--h', hero.offsetHeight + 'px'); }, 200); });
     new IntersectionObserver(function (en) { hero.classList.toggle('paused', !en[0].isIntersecting); }).observe(hero);
+  }
+
+  /* ---------- new website alert ---------- */
+  var alertEl = document.querySelector('.alert');
+  if (alertEl) {
+    var hideAlert = function () { alertEl.classList.remove('show'); };
+    setTimeout(function () { alertEl.classList.add('show'); }, reduce ? 300 : 1100);
+    var alertT = setTimeout(hideAlert, 7000);
+    alertEl.querySelector('.alert__x').addEventListener('click', function () { clearTimeout(alertT); hideAlert(); });
   }
 
   /* ---------- rotating role ---------- */
