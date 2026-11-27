@@ -113,16 +113,33 @@
             <li style="--x:78%;--y:47%">'23 MSBA</li>
             <li style="--x:94%;--y:23%" class="hot">'26 Analytics Lead</li>
           </ul>
-                    <img class="sprite sprite--formal" src="assets/sprite.webp"
-               srcset="assets/sprite-520.webp 520w, assets/sprite.webp 820w"
-               sizes="(max-width: 900px) 60vw, 30vw"
-               alt="Watercolour illustration of Sridhar in a blazer, walking with his golden retriever in a tie"
-               width="820" height="1119" fetchpriority="high">
-          <img class="sprite sprite--casual" src="assets/sprite-casual.webp"
-               srcset="assets/sprite-casual-520.webp 520w, assets/sprite-casual.webp 820w"
-               sizes="(max-width: 900px) 60vw, 30vw"
-               alt="Watercolour illustration of Sridhar in casual clothes, walking with his golden retriever"
-               width="820" height="1119" loading="lazy">
+                    <div class="walker">
+            <img class="sprite sprite--formal" src="assets/sprite.webp"
+                 srcset="assets/sprite-520.webp 520w, assets/sprite.webp 820w"
+                 sizes="(max-width: 900px) 60vw, 30vw"
+                 alt="Watercolour illustration of Sridhar in a blazer, walking with his golden retriever in a tie"
+                 width="820" height="1119" fetchpriority="high">
+            <img class="sprite sprite--casual" src="assets/sprite-casual.webp"
+                 srcset="assets/sprite-casual-520.webp 520w, assets/sprite-casual.webp 820w"
+                 sizes="(max-width: 900px) 60vw, 30vw"
+                 alt="Watercolour illustration of Sridhar in casual clothes, walking with his golden retriever"
+                 width="820" height="1119" loading="lazy">
+            <span class="joint" aria-hidden="true">
+              <svg viewBox="0 0 80 40">
+                <defs>
+                  <radialGradient id="ember" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ff8a2a"/><stop offset="1" stop-color="#c3260f"/></radialGradient>
+                </defs>
+                <g class="joint__smoke">
+                  <path d="M58 22 C54 14 64 10 58 2"/><path d="M61 22 C66 14 56 9 63 0"/><path d="M56 22 C50 16 60 12 54 4"/>
+                </g>
+                <path d="M2 26 L56 23.5 L57 29 L3 31 Z" fill="#f4efe4" stroke="#6b5f52" stroke-width=".8" stroke-linejoin="round"/>
+                <path d="M2 26 L10 25.6 L10.6 30.6 L3 31 Z" fill="#c9a27a"/>
+                <path d="M20 25.2 L21 30.2 M34 24.6 L34.8 29.6" stroke="#d9d0c2" stroke-width=".6"/>
+                <ellipse class="joint__ember" cx="57.2" cy="26.2" rx="3.2" ry="3" fill="url(#ember)"/>
+              </svg>
+            </span>
+            <button class="dognose" type="button" aria-label="Boop the dog's nose" aria-pressed="false"><span class="dognose__psst" aria-hidden="true">boop?</span></button>
+          </div>
           <button class="style" type="button" aria-pressed="false" aria-label="Switch to the casual look" title="Switch it up">
             <svg class="style__tie" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1.4 3.2L16 17l-4 4-4-4 2.4-10.8z"/><path d="M10.6 6.2h2.8"/></svg>
             <svg class="style__tee" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5L3 6.5l2.2 4 2.3-1.1V20.5h9V9.4l2.3 1.1 2.2-4-5.5-3c-.5 1.6-1.9 2.6-3.5 2.6S9 5.1 8.5 3.5z"/></svg>
@@ -503,6 +520,17 @@ ORDER  BY impact DESC;"></code></pre>
     <span class="footer__mid">Hyderabad · <span id="clock">--:--</span> IST · <span class="up">▲ open to conversations</span></span>
     <a href="#top">Back to top ↑</a>
   </footer>
+
+  <!-- Now playing (shown after booping the dog's nose) -->
+  <aside class="np" aria-label="Now playing" hidden>
+    <div class="np__frame"></div>
+    <div class="np__meta">
+      <span class="np__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="np__title"><b>Still D.R.E.</b> Dr. Dre ft. Snoop Dogg</span>
+      <a class="np__yt" href="https://www.youtube.com/results?search_query=Dr.+Dre+Still+D.R.E.+ft.+Snoop+Dogg" target="_blank" rel="noopener">YouTube ↗</a>
+      <button class="np__x" type="button" aria-label="Stop and close">✕</button>
+    </div>
+  </aside>
 
   <!-- Lightbox -->
   <div class="lb" role="dialog" aria-modal="true" aria-label="Project preview" hidden>

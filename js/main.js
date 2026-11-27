@@ -119,6 +119,38 @@
     });
   }
 
+  /* ---------- boop the dog: lights up + plays Still D.R.E. ---------- */
+  var STILL_DRE = '_CL6n0FJZpk'; // official video on Dr. Dre's channel
+  var dogNose = document.querySelector('.dognose'), walker = document.querySelector('.walker');
+  var np = document.querySelector('.np'), npFrame = np && np.querySelector('.np__frame');
+  function stopDre() {
+    walker.classList.remove('lit'); dogNose.setAttribute('aria-pressed', 'false');
+    np.classList.remove('show');
+    setTimeout(function () { npFrame.innerHTML = ''; np.hidden = true; }, 400);
+  }
+  function startDre() {
+    walker.classList.add('lit'); dogNose.setAttribute('aria-pressed', 'true');
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + STILL_DRE + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+    f.title = 'Still D.R.E. — Dr. Dre ft. Snoop Dogg';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    npFrame.innerHTML = ''; npFrame.appendChild(f);
+    np.hidden = false;
+    requestAnimationFrame(function () { np.classList.add('show'); });
+  }
+  if (dogNose && walker && np) {
+    dogNose.addEventListener('click', function () {
+      dogNose.classList.remove('hint');
+      if (walker.classList.contains('lit')) stopDre(); else startDre();
+    });
+    np.querySelector('.np__x').addEventListener('click', stopDre);
+    if (!reduce) {
+      setTimeout(function () { dogNose.classList.add('hint'); }, 7000);
+      setTimeout(function () { dogNose.classList.remove('hint'); }, 11000);
+    }
+  }
+
   /* ---------- new website alert ---------- */
   var alertEl = document.querySelector('.alert');
   if (alertEl) {
@@ -308,7 +340,7 @@
 
   /* ---------- sprite parallax (desktop) ---------- */
   if (fine && !reduce) {
-    var sprites = document.querySelectorAll('.sprite'), spx = 0, spT = 0;
+    var sprites = document.querySelectorAll('.walker'), spx = 0, spT = 0;
     window.addEventListener('mousemove', function (e) { spT = (e.clientX / innerWidth - 0.5) * 14; }, { passive: true });
     (function sp() {
       spx += (spT - spx) * 0.06;

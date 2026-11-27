@@ -248,15 +248,17 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 .hero.in .chart__tags li:nth-child(4) { transition-delay: 2s; }
 .hero.in .chart__tags li:nth-child(5) { transition-delay: 2.6s; }
 .chart__y { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; display: flex; flex-direction: column; justify-content: space-around; align-items: center; border-right: 1px solid var(--line); font: 400 11px/1 var(--mono); color: var(--muted); padding: 14% 0 6%; }
-.sprite {
+/* the walker holds both outfits plus the easter-egg bits, mirrored together so they stay aligned */
+.walker {
   position: absolute; z-index: 2; left: 2%; bottom: -1%;
-  height: 90%; width: auto; max-width: none;
+  height: 90%; aspect-ratio: 1061 / 1448;
   scale: -1 1;
   opacity: 0; transform: translateX(40px);
   transition: opacity 1s var(--ease) .3s, transform 1.6s var(--ease) .3s;
   will-change: transform;
 }
-.hero.in .sprite { opacity: 1; transform: translate3d(calc(var(--px, 0px) * -1), 0, 0); animation: stroll 3.2s ease-in-out 2s infinite; }
+.hero.in .walker { opacity: 1; transform: translate3d(calc(var(--px, 0px) * -1), 0, 0); animation: stroll 3.2s ease-in-out 2s infinite; }
+.sprite { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 @keyframes stroll { 50% { translate: 0 -5px; } }
 
 .kpis {
@@ -565,7 +567,7 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
   .rv { opacity: 1; transform: none; }
   .ln__in { transform: none; }
   .chart__line { stroke-dashoffset: 0; }
-  .chart__area, .chart__pts circle, .chart__tags li, .sprite { opacity: 1; transform: none; }
+  .chart__area, .chart__pts circle, .chart__tags li, .walker { opacity: 1; transform: none; }
   .bar__t i, .g-bar, .meter i { transform: none; }
   .demo-loss path { stroke-dashoffset: 0; }
 }
@@ -688,11 +690,10 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 
 /* ---------- style switch: suited up / weekend ---------- */
 .sprite--casual { opacity: 0; }
-.hero.in .sprite--casual { opacity: 0; }
 .panel.casual .sprite--formal { opacity: 0 !important; }
 .panel.casual .sprite--casual { opacity: 1 !important; }
-.sprite { transition: opacity .55s var(--ease), transform 1.6s var(--ease); }
-.panel.hop .sprite { animation: stroll 3.2s ease-in-out .6s infinite, hop .55s var(--ease); }
+.sprite { transition: opacity .55s var(--ease); }
+.panel.hop .walker { animation: stroll 3.2s ease-in-out .6s infinite, hop .55s var(--ease); }
 @keyframes hop { 0% { translate: 0 0; } 35% { translate: 0 -14px; } 70% { translate: 0 2px; } 100% { translate: 0 0; } }
 
 .style {
@@ -744,3 +745,59 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 .hero.in .rain { opacity: 1; }
 .rainbtn.wiggle { animation: wig .9s ease-in-out; }
 @keyframes wig { 0%, 100% { rotate: 0deg; } 20% { rotate: -16deg; } 40% { rotate: 13deg; } 60% { rotate: -9deg; } 80% { rotate: 5deg; } }
+
+/* ---------- boop the dog: joint + Still D.R.E. ---------- */
+.dognose {
+  position: absolute; z-index: 3; left: 55.6%; top: 54.4%; width: 7%; aspect-ratio: 1;
+  translate: -50% -50%; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.dognose::before { content: ""; position: absolute; inset: -6px; }
+.dognose__psst {
+  position: absolute; left: 50%; bottom: 120%; scale: -1 1; /* un-mirror the text */
+  translate: 50% 0;
+  padding: 4px 8px; border-radius: 999px 999px 4px 999px;
+  background: var(--ink); color: var(--on-ink); font: 500 10.5px/1 var(--mono); white-space: nowrap;
+  opacity: 0; transform: translateY(6px); transition: opacity .35s var(--ease), transform .45s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: none;
+}
+.dognose.hint .dognose__psst { opacity: 1; transform: none; }
+@media (hover: hover) { .dognose:hover .dognose__psst { opacity: 1; transform: none; } }
+
+.joint {
+  position: absolute; z-index: 3; left: 41.2%; top: 6.9%; width: 12%;
+  transform-origin: 2% 70%; rotate: 10deg;
+  opacity: 0; scale: .4; transition: opacity .3s, scale .45s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: none;
+}
+.joint svg { width: 100%; height: auto; overflow: visible; display: block; }
+.walker.lit .joint { opacity: 1; scale: 1; }
+.joint__ember { animation: ember 1.4s ease-in-out infinite; }
+@keyframes ember { 0%, 100% { opacity: 1; } 40% { opacity: .65; } 70% { opacity: .9; } }
+.joint__smoke path { fill: none; stroke: color-mix(in srgb, var(--muted) 70%, transparent); stroke-width: 1.4; stroke-linecap: round; opacity: 0; }
+.walker.lit .joint__smoke path { animation: smoke 3s ease-out infinite; }
+.walker.lit .joint__smoke path:nth-child(2) { animation-delay: 1s; }
+.walker.lit .joint__smoke path:nth-child(3) { animation-delay: 2s; }
+@keyframes smoke { 0% { opacity: 0; transform: translateY(6px); } 25% { opacity: .9; } 100% { opacity: 0; transform: translateY(-16px); } }
+
+.np {
+  position: fixed; z-index: 120; left: 16px; bottom: 16px; width: 248px;
+  border-radius: 10px; overflow: hidden; background: var(--ink); color: var(--on-ink);
+  box-shadow: 4px 4px 0 var(--accent), 0 20px 40px -20px rgba(0,0,0,.6);
+  opacity: 0; transform: translateY(16px); transition: opacity .35s var(--ease), transform .45s var(--ease);
+}
+.np.show { opacity: 1; transform: none; }
+.np[hidden] { display: none; }
+.np__frame { aspect-ratio: 16 / 9; background: #000; }
+.np__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.np__meta { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 12px; }
+.np__title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .8; }
+.np__title b { opacity: 1; font-weight: 600; margin-right: 4px; }
+.np__yt { font: 500 11px/1 var(--mono); opacity: .75; }
+.np__yt:hover { opacity: 1; }
+.np__x { width: 22px; height: 22px; border-radius: 50%; color: inherit; font-size: 10px; opacity: .7; }
+.np__x:hover { opacity: 1; background: color-mix(in srgb, var(--on-ink) 15%, transparent); }
+.np__eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.np__eq i { width: 3px; background: var(--accent); animation: eq .9s ease-in-out infinite alternate; }
+.np__eq i:nth-child(2) { animation-delay: -.3s; } .np__eq i:nth-child(3) { animation-delay: -.6s; }
+@keyframes eq { from { height: 3px; } to { height: 12px; } }
+@media (max-width: 640px) { .np { left: 10px; right: auto; bottom: 10px; width: 220px; } }
