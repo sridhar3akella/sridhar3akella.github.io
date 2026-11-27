@@ -687,3 +687,53 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
   .panel__head { flex-wrap: nowrap; align-items: center; }
   .panel__right .up { display: none; }
 }
+
+/* ---------- style switch: suited up / weekend ---------- */
+.sprite--casual { opacity: 0; }
+.hero.in .sprite--casual { opacity: 0; }
+.panel.casual .sprite--formal { opacity: 0 !important; }
+.panel.casual .sprite--casual { opacity: 1 !important; }
+.sprite { transition: opacity .55s var(--ease), transform 1.6s var(--ease); }
+.panel.hop .sprite { animation: stroll 3.2s ease-in-out .6s infinite, hop .55s var(--ease); }
+@keyframes hop { 0% { translate: 0 0; } 35% { translate: 0 -14px; } 70% { translate: 0 2px; } 100% { translate: 0 0; } }
+
+.style {
+  position: absolute; z-index: 4; left: 14px; top: 14px;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--bg); border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--accent);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  opacity: 0; scale: .6;
+}
+.hero.in .style { opacity: 1; scale: 1; transition: opacity .5s var(--ease) 2.4s, scale .6s cubic-bezier(.34,1.56,.64,1) 2.4s, transform .3s var(--ease), box-shadow .3s var(--ease); }
+.style::before { content: ""; position: absolute; inset: -8px; }
+.style::after {
+  content: "↻"; position: absolute; right: -5px; bottom: -5px;
+  width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 10px/1 var(--sans); color: #fff; background: var(--accent); box-shadow: 0 0 0 2px var(--card);
+}
+.style.spin::after { animation: cyc .5s var(--ease); }
+@media (hover: hover) { .style:hover { transform: translate(-1px, -1px) rotate(-8deg); box-shadow: 4px 4px 0 var(--accent); } }
+.style:active { transform: scale(.92); }
+.style svg { position: absolute; width: 22px; height: 22px; fill: var(--accent); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; transition: opacity .3s, transform .45s cubic-bezier(.34,1.56,.64,1); }
+.style__tie path:last-child { fill: none; }
+.style__tee { fill: var(--gold) !important; opacity: 0; transform: rotate(-90deg) scale(.4); }
+.panel.casual .style__tie { opacity: 0; transform: rotate(90deg) scale(.4); }
+.panel.casual .style__tee { opacity: 1; transform: none; }
+
+.style__arrow {
+  position: absolute; z-index: 4; left: 58px; top: 20px; width: 78px; height: 52px; overflow: visible;
+  pointer-events: none;
+}
+.style__arrow path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.hero.in .style__arrow path:first-child { stroke-dashoffset: 0; transition: stroke-dashoffset 1s var(--ease) 2.8s; }
+.hero.in .style__arrow path:last-child { stroke-dashoffset: 0; transition: stroke-dashoffset .35s var(--ease) 3.7s; }
+.hero.in .style__arrow { animation: nudge 2.6s ease-in-out 4.4s infinite; }
+@keyframes nudge { 0%, 70%, 100% { translate: 0 0; } 80% { translate: -5px -2px; } 90% { translate: 0 0; } }
+.panel.used .style__arrow { opacity: 0; transition: opacity .4s; }
+@media (prefers-reduced-motion: reduce) { .style { opacity: 1; scale: 1; } .style__arrow path { stroke-dashoffset: 0; } }
+@media (max-width: 640px) {
+  .style { left: 10px; top: 10px; width: 38px; height: 38px; }
+  .style__arrow { left: 6px; top: 66px; width: 58px; height: 38px; rotate: 90deg; scale: 1 -1; }
+}

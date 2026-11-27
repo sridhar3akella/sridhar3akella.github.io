@@ -96,6 +96,20 @@
     new IntersectionObserver(function (en) { hero.classList.toggle('paused', !en[0].isIntersecting); }).observe(hero);
   }
 
+  /* ---------- style switch: suited up <-> weekend ---------- */
+  var styleBtn = document.querySelector('.style'), panel = document.querySelector('.panel');
+  if (styleBtn && panel) {
+    styleBtn.addEventListener('click', function () {
+      var casual = !panel.classList.contains('casual');
+      panel.classList.toggle('casual', casual);
+      panel.classList.add('used');
+      styleBtn.setAttribute('aria-pressed', casual);
+      styleBtn.setAttribute('aria-label', casual ? 'Switch to the suited-up look' : 'Switch to the casual look');
+      styleBtn.classList.add('spin'); setTimeout(function () { styleBtn.classList.remove('spin'); }, 500);
+      if (!reduce) { panel.classList.remove('hop'); void panel.offsetWidth; panel.classList.add('hop'); setTimeout(function () { panel.classList.remove('hop'); }, 600); }
+    });
+  }
+
   /* ---------- new website alert ---------- */
   var alertEl = document.querySelector('.alert');
   if (alertEl) {
@@ -285,11 +299,11 @@
 
   /* ---------- sprite parallax (desktop) ---------- */
   if (fine && !reduce) {
-    var sprite = document.querySelector('.sprite'), spx = 0, spT = 0;
+    var sprites = document.querySelectorAll('.sprite'), spx = 0, spT = 0;
     window.addEventListener('mousemove', function (e) { spT = (e.clientX / innerWidth - 0.5) * 14; }, { passive: true });
     (function sp() {
       spx += (spT - spx) * 0.06;
-      if (sprite && Math.abs(spT - spx) > 0.01) sprite.style.setProperty('--px', spx.toFixed(2) + 'px');
+      if (Math.abs(spT - spx) > 0.01) sprites.forEach(function (s) { s.style.setProperty('--px', spx.toFixed(2) + 'px'); });
       requestAnimationFrame(sp);
     })();
   }
