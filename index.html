@@ -1,805 +1,496 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-YX48X6723E"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
+<html lang="en" data-theme="light">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YX48X6723E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YX48X6723E');
+  </script>
 
-            gtag('config', 'G-YX48X6723E');
-        </script>
-        
-        <meta charset="utf-8">
-        <title>Sridhar Akella's Portfolio</title>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <meta content="Sridhar Akella's Portfolio" name="description">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sridhar Akella — Analytics, Data Science &amp; Finance</title>
+  <meta name="description" content="Sridhar Akella — Analytics Lead. 8+ years turning data into decisions across pharma, banking, healthcare and government.">
+  <meta property="og:title" content="Sridhar Akella — Analytics, Data Science &amp; Finance">
+  <meta property="og:description" content="8+ years turning data into decisions across pharma, banking, healthcare and government.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sridhar3akella.github.io/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/sprite.webp" imagesrcset="assets/sprite-520.webp 520w, assets/sprite.webp 820w" imagesizes="(max-width: 900px) 60vw, 30vw">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('sa-theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="paper" aria-hidden="true"></div>
+  <div class="xhair" aria-hidden="true">
+    <span class="xhair__v"></span><span class="xhair__h"></span>
+    <span class="xhair__tag">x 0 · y 0</span>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
-        <!-- Favicon -->
-        <link href="img/favicon.ico" rel="icon">
+  <header class="nav">
+    <a href="#top" class="brand" aria-label="Sridhar Akella, home">
+      <span class="brand__mark">SA</span>
+      <span class="brand__name">Sridhar Akella</span>
+      <span class="brand__ver">v3.0</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about"><i>01</i>About</a>
+      <a href="#stack"><i>02</i>Stack</a>
+      <a href="#career"><i>03</i>Career</a>
+      <a href="#work"><i>04</i>Work</a>
+      <a href="#coverage"><i>05</i>Coverage</a>
+    </nav>
+    <div class="nav__right">
+      <button class="theme" type="button" aria-label="Toggle dark and light theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      </button>
+      <a class="btn btn--sm" href="#contact">Contact</a>
+    </div>
+  </header>
 
-        <!-- Google Font -->
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-        <!-- CSS Libraries -->
-        <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-        <link href="lib/animate/animate.min.css" rel="stylesheet">
-        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-        <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-
-        <!-- Template Stylesheet -->
-        <link href="css/style.css" rel="stylesheet">
-    </head>
-
-    <body data-spy="scroll" data-target=".navbar" data-offset="51">
-        <!-- Nav Bar Start -->
-        <div class="navbar navbar-expand-lg bg-light navbar-light">
-            <div class="container-fluid">
-                <a href="index.html" class="navbar-brand">Welcome! </a>
-                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
-                    <div class="navbar-nav ml-auto">
-                        <a href="#home" class="nav-item nav-link active">Home</a>
-                        <a href="#about" class="nav-item nav-link">About</a>
-                        <a href="#service" class="nav-item nav-link">Skills</a>
-                        <a href="#experience" class="nav-item nav-link">Experience</a>
-                        <a href="#portfolio" class="nav-item nav-link">Projects</a>
-                        <!-- <a href="#price" class="nav-item nav-link">Price</a> -->
-                        <a href="#review" class="nav-item nav-link">References</a>
-                        <!-- <a href="#team" class="nav-item nav-link">Team</a> -->
-                        <!-- <a href="#contact" class="nav-item nav-link">Contact</a> -->
-                    </div>
-                </div>
-            </div>
+  <main id="top">
+    <!-- ======================= HERO ======================= -->
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="kicker rv"><span class="dot"></span> Analytics · Data Science · Finance — Hyderabad, IN</p>
+        <h1 class="hero__title">
+          <span class="ln"><span class="ln__in">Sridhar</span></span>
+          <span class="ln"><span class="ln__in">Akella</span></span>
+        </h1>
+        <p class="role rv" aria-live="off"><span class="role__prompt">&gt;</span> <span class="role__text" data-roles="Analytics Lead|Data Scientist|Business Analyst|Finance Analyst|Dashboard Builder">Analytics Lead</span><span class="role__caret"></span></p>
+        <p class="hero__lede rv">
+          I turn messy data into decisions. 8+ years across pharma, banking, healthcare and government, from Tableau dashboards covering 1,000+ US hospitals to fraud analytics at the Commonwealth Bank of Australia.
+        </p>
+        <div class="hero__cta rv">
+          <a class="btn" href="https://drive.google.com/file/d/1pl__NUCbOhivehtYfR0e1fp6gNG__1YP/view?usp=sharing" target="_blank" rel="noopener">Download résumé <span class="btn__ic">↓</span></a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/akellasridhar/" target="_blank" rel="noopener">LinkedIn <span class="btn__ic">↗</span></a>
         </div>
-        <!-- Nav Bar End -->
+      </div>
 
-
-        <!-- Hero Start -->
-        <div class="hero" id="home">
-            <div class="container-fluid">
-                <div class="row align-items-center">
-                    <div class="col-sm-12 col-md-6">
-                        <div class="hero-content">
-                            <div class="hero-text">
-                                
-                                <p>Hi, I am </p> 
-                                <h1>Sridhar Akella <img src="img/Memoji.png" width="40" height="40"></h1>
-                                <h2></h2>
-                                <div class="typed-text"> - Business Analyst, - Data Scientist</div>  </br>
-                            </div>
-                            <div class="hero-btn">
-                            </br>
-                                <a class="btn" href="https://linkedin.com/in/akella.sridhar" target="_blank"> Linked<i class="fab fa-linkedin"></i></a>
-                                <a class="btn" href="https://drive.google.com/file/d/1pl__NUCbOhivehtYfR0e1fp6gNG__1YP/view?usp=sharing" target="_blank"> Download Resume <i class="fa fa-download"></i> </i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-12 col-md-6 d-none d-md-block">
-                        <div class="hero-image">
-                            <img src="img/workspace3.jpg" alt="Hero Image">
-                            <!-- <img style="background:url(img/workspace3.jpg)" src="img/Memoji.png" alt="Hero Image" /> -->
-                            
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <figure class="panel rv" aria-label="Career chart with an illustration of Sridhar walking his golden retriever">
+        <figcaption class="panel__head">
+          <span><b>SRIDHAR.AKL</b> · career index · 2017 — 2026</span>
+          <span class="up">▲ compounding</span>
+        </figcaption>
+        <div class="panel__body">
+          <svg class="chart" viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/>
+                <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="chart__grid">
+              <line x1="0" y1="70" x2="600" y2="70"/><line x1="0" y1="150" x2="600" y2="150"/>
+              <line x1="0" y1="230" x2="600" y2="230"/><line x1="0" y1="310" x2="600" y2="310"/>
+              <line x1="0" y1="390" x2="600" y2="390"/>
+            </g>
+            <path class="chart__area" d="M0,370 L60,352 L120,340 L170,318 L230,300 L290,262 L330,270 L380,228 L430,236 L470,196 L520,170 L560,128 L600,96 L600,420 L0,420 Z" fill="url(#area)"/>
+            <path class="chart__line" pathLength="1" d="M0,370 L60,352 L120,340 L170,318 L230,300 L290,262 L330,270 L380,228 L430,236 L470,196 L520,170 L560,128 L600,96"/>
+            <g class="chart__pts">
+              <circle cx="60" cy="352" r="4"/><circle cx="170" cy="318" r="4"/><circle cx="290" cy="262" r="4"/>
+              <circle cx="380" cy="228" r="4"/><circle cx="470" cy="196" r="4"/><circle cx="600" cy="96" r="5"/>
+            </g>
+          </svg>
+          <ul class="chart__tags" aria-hidden="true">
+            <li style="--x:63%;--y:54%">'22 CBA</li>
+            <li style="--x:78%;--y:47%">'23 MSBA</li>
+            <li style="--x:96%;--y:22%" class="hot">'26 Analytics Lead</li>
+          </ul>
+          <div class="chart__y" aria-hidden="true"><span>α</span><span>β</span><span>σ</span><span>μ</span></div>
+          <img class="sprite" src="assets/sprite.webp"
+               srcset="assets/sprite-520.webp 520w, assets/sprite.webp 820w"
+               sizes="(max-width: 900px) 60vw, 30vw"
+               alt="Watercolour illustration of Sridhar walking with his golden retriever"
+               width="820" height="1123" fetchpriority="high">
         </div>
-        <!-- Hero End -->
-
-
-        <!-- About Start -->
-        <div class="about wow fadeInUp" data-wow-delay="0.1s" id="about">
-            <div class="container-fluid">
-                <div class="row align-items-center">
-                    <div class="col-lg-6">
-                        <div class="about-img">
-                            <img src="img/headshot.jpeg" alt="Image">
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="about-content">
-                            <div class="section-header text-left">
-                                <p>Learn About Me</p>
-                                <h2>8 Years of Experience</h2>
-                            </div>
-                            <div class="about-text">
-                                <p>
-                                    These are some of the skills I developed over the years. I am still perfecting them every chance I get, so that I can hopefully send them to the next page.
-                                </p>
-                            </div>
-                            <div class="skills">
-                                
-                                <div class="skill-name">
-                                    <p>Healthcare Analytics</p><p>95%</p>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                                <div class="skill-name">
-                                    <p>Data Science</p><p>95%</p>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                                <div class="skill-name">
-                                    <p>Data Mining</p><p>90%</p>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                                <div class="skill-name">
-                                    <p>PowerBI</p><p>85%</p>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                                <div class="skill-name">
-                                    <p>Google Analytics <small><small><small> (Yep, this page's being analyzed too!) </small></small></small></p><p>85%</p>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                                <div class="skill-name">
-                                    <p>Financial Analytics</p><p>85%</p>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                                <div class="skill-name">
-                                    <p>Machine Learning</p><p>80%</p>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                        </br>
-                    </br>
-                            <a class="btn" href="https://drive.google.com/file/d/1pl__NUCbOhivehtYfR0e1fp6gNG__1YP/view?usp=sharing" target="_blank">Download Resume <i class="fa fa-download"></i> </i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="panel__foot">
+          <span>VOL <b>high</b></span><span>BETA <b>0.9</b></span><span>DOG <b>1</b></span><span class="blink">● LIVE</span>
         </div>
-        <!-- About End -->
-        
-        
-        <!-- Service Start -->
-        <div class="service" id="service">
-            <div class="container">
-                <div class="section-header text-center wow zoomIn" data-wow-delay="0.1s">
-                    <p>Expertise</p>
-                    <h3>My 100% Skills</h2>
-                </div>
-                <div class="row">
-                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.0s">
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fa fa-laptop"></i>
-                            </div>
-                            <div class="service-text">
-                                <h3>Tableau</h3>
-                                <p>
-                                    I am able to integrate any type of data, and create nearly any kind of report on Tableau. </br> Just my Number 1 tool, and I'm Tableau certified 
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fa fa-database"></i>
-                            </div>
-                            <div class="service-text">
-                                <h3>SQL</h3>
-                                <p>
-                                    The one language which is a pillar of Analytics and a mandatory skill to excel in this field. 
-                                    <!-- Lorem ipsum dolor sit amet elit. Phase nec preti mi. Curabi facilis ornare velit non -->
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fab fa-windows"></i>
-                            </div>
-                            <div class="service-text">
-                                <h3>Advanced Excel</h3>
-                                <p>
-                                    Another pillar of Analytics, I've spent years working with everything Excel - Pivots, Macros, VBA, Miner, Statistical Analysis. 
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.6s">
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fa fa-laptop-code"></i>
-                            </div>
-                            <div class="service-text">
-                                <h3>Python</h3>
-                                <p>
-                                    The current big thing in Analytics. The possibilities for Analysis, Machine Learning and Automation on Python are endless. 
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </figure>
+
+      <dl class="kpis">
+        <div class="kpi rv"><dt>Years in analytics</dt><dd><span class="num" data-to="8">0</span><sup>+</sup></dd></div>
+        <div class="kpi rv"><dt>US hospitals in one dashboard</dt><dd><span class="num" data-to="1000" data-fmt="k">0</span><sup>+</sup></dd></div>
+        <div class="kpi rv"><dt>Physicians mapped</dt><dd><span class="num" data-to="20000" data-fmt="k">0</span><sup>+</sup></dd></div>
+        <div class="kpi rv"><dt>Oncology brands reported</dt><dd><span class="num" data-to="10">0</span></dd></div>
+      </dl>
+    </section>
+
+    <!-- ======================= TICKER ======================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span><b>TABLEAU</b><em class="up">▲ certified</em></span>
+        <span><b>SQL</b><em class="up">▲ pillar</em></span>
+        <span><b>PYTHON</b><em class="up">▲ ML</em></span>
+        <span><b>POWER BI</b><em class="up">▲</em></span>
+        <span><b>EXCEL · VBA</b><em class="up">▲</em></span>
+        <span><b>ALTERYX</b><em class="up">▲</em></span>
+        <span><b>AWS</b><em class="up">▲</em></span>
+        <span><b>NVS</b><em class="up">▲ 5 yrs</em></span>
+        <span><b>CBA</b><em class="up">▲ fraud analytics</em></span>
+        <span><b>UMASS</b><em class="up">▲ MSBA</em></span>
+        <span><b>NITK</b><em class="up">▲ BS ECE</em></span>
+        <span><b>MANUAL REPORTS</b><em class="down">▼ automated</em></span>
+        <span><b>TABLEAU</b><em class="up">▲ certified</em></span>
+        <span><b>SQL</b><em class="up">▲ pillar</em></span>
+        <span><b>PYTHON</b><em class="up">▲ ML</em></span>
+        <span><b>POWER BI</b><em class="up">▲</em></span>
+        <span><b>EXCEL · VBA</b><em class="up">▲</em></span>
+        <span><b>ALTERYX</b><em class="up">▲</em></span>
+        <span><b>AWS</b><em class="up">▲</em></span>
+        <span><b>NVS</b><em class="up">▲ 5 yrs</em></span>
+        <span><b>CBA</b><em class="up">▲ fraud analytics</em></span>
+        <span><b>UMASS</b><em class="up">▲ MSBA</em></span>
+        <span><b>NITK</b><em class="up">▲ BS ECE</em></span>
+        <span><b>MANUAL REPORTS</b><em class="down">▼ automated</em></span>
+      </div>
+    </div>
+
+    <!-- ======================= ABOUT ======================= -->
+    <section class="about" id="about">
+      <header class="sec-head">
+        <p class="sec-num rv">01 — About</p>
+        <h2 class="h2 scramble">8 years of experience.</h2>
+      </header>
+
+      <div class="about__grid">
+        <figure class="about__photo rv">
+          <img src="assets/headshot.webp" alt="Portrait of Sridhar Akella" width="760" height="912" loading="lazy">
+          <figcaption><span>FIG. 1</span> The analyst, unplotted.</figcaption>
+        </figure>
+
+        <div class="about__body">
+          <p class="lead rv">
+            Engineer by training, analyst by obsession. I've built reporting for Novartis' US commercial teams, risk dashboards at the Commonwealth Bank of Australia, and today lead machine learning, AI and BI work for government clients.
+          </p>
+          <p class="rv">
+            These are some of the skills I've developed over the years. I'm still perfecting them every chance I get.
+          </p>
+
+          <div class="bars" role="list" aria-label="Skill levels">
+            <div class="bar" role="listitem" style="--v:95"><span class="bar__k">Healthcare Analytics</span><span class="bar__t"><i></i></span><span class="bar__v"><b class="num" data-to="95">0</b>%</span></div>
+            <div class="bar" role="listitem" style="--v:95"><span class="bar__k">Data Science</span><span class="bar__t"><i></i></span><span class="bar__v"><b class="num" data-to="95">0</b>%</span></div>
+            <div class="bar" role="listitem" style="--v:90"><span class="bar__k">Data Mining</span><span class="bar__t"><i></i></span><span class="bar__v"><b class="num" data-to="90">0</b>%</span></div>
+            <div class="bar" role="listitem" style="--v:85"><span class="bar__k">Power BI</span><span class="bar__t"><i></i></span><span class="bar__v"><b class="num" data-to="85">0</b>%</span></div>
+            <div class="bar" role="listitem" style="--v:85"><span class="bar__k">Google Analytics<sup>*</sup></span><span class="bar__t"><i></i></span><span class="bar__v"><b class="num" data-to="85">0</b>%</span></div>
+            <div class="bar" role="listitem" style="--v:85"><span class="bar__k">Financial Analytics</span><span class="bar__t"><i></i></span><span class="bar__v"><b class="num" data-to="85">0</b>%</span></div>
+            <div class="bar" role="listitem" style="--v:80"><span class="bar__k">Machine Learning</span><span class="bar__t"><i></i></span><span class="bar__v"><b class="num" data-to="80">0</b>%</span></div>
+            <div class="bars__axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+          </div>
+          <p class="footnote">* Yep, this page is being analysed too.</p>
         </div>
-        <!-- Service End -->
-        
-        
-         <!-- Experience Start -->
-        <div class="experience" id="experience">
-            <div class="container">
-                <header class="section-header text-center wow zoomIn" data-wow-delay="0.1s">
-                    <p>Timeline</p>
-                    <h2>Experience</h2>
-                </header>
-                <div class="timeline">
-                    <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                        <div class="timeline-text">
-                            <div class="timeline-date">Jan 2026 - Current</div>
-                            <h2> Analytics Lead </h2>
-                            <h4> CMS Computers, Mumbai, India</h4>
-                            <p>
-                            </br> <b>-</b>    Led Machine Learning, AI and Analytics initiatives in the company, serving as a Product and Project Manager for Business Intelligence solutions in the Government consulting space.
-                            </p>
-                        </div>
-                    </div>
-                <div class="timeline">
-                    <div class="timeline-item left wow slideInLeft" data-wow-delay="0.1s">
-                        <div class="timeline-text">
-                            <div class="timeline-date">Nov 2024 - Nov 2025</div>
-                            <h2> Software Consultant </h2>
-                            <h4> HA Diamondstar, Fairfax, VA </h4>
-                            <p>
-                            </br> <b>-</b>    Transitioned a Healthcare client's reporting suite from Excel to PowerBI, to analyze product sales performance and execution planning.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                        <div class="timeline-text">
-                            <div class="timeline-date">Sep 2023 - Sep 2024</div>
-                            <h2>Master of Science, Business Analytics</h2>
-                            <h4>University of Massachusetts, Amherst&nbsp; <i class="fa fa-graduation-cap"></i></h4>
-                            <p>
-                            </br><b>-</b> Recently graduated, with a major in Data Science. I wanted to upskill myself in the latest technologies, specifically related to Machine Learning & AI. </br>
-                            </br><b>-</b> I also worked part-time with the UMass Auxillary Services as a Sushi chef amongst other roles. 
-                            </p>
-                        </div>
-                    </div>
-                    <div class="timeline-item left wow slideInLeft" data-wow-delay="0.1s">
-                        <div class="timeline-text">
-                            <div class="timeline-date">Apr 2022 - Jul 2023</div>
-                            <h2>Senior Analyst, Finance</h2>
-                            <h4>Commonwealth Bank of Australia, Bangalore</h4>
-                            <p>
-                            </br><b>-</b>    Fraud Analytics: Created Financial dashboards on Tableau to analyze risk metrics of the Bank’s customers, post modeling data on MySQL Workbench. Won Excellence Awards & generated cost savings. </br></br>
-                            <b>-</b>    Worked on Digital Analytics projects through customer segmentation techniques on Python to understand customer churn.
-                            
-                            </p>
-                        </div>
-                    </div>
-                    <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                        <div class="timeline-text">
-                            <div class="timeline-date">Aug 2020 - Apr 2022</div>
-                            <h2>Senior Analyst, Commercial Analytics</h2>
-                            <h4>Novartis, Hyderabad</h4>
-                            <p>
-                            </br>  <b>-</b>  Lead the Account Master team at Novartis, in partnership with IQVIA, to create "Account Dashboard" on Tableau. Improved business understanding of 1000+ hospitals and 20,000+ physicians in the US. </br></br>
-                            <b>-</b>    Implemented a comprehensive reporting suite to meet the Commercial Analytics needs of the US (General Healthcare & Oncology) and recommended business strategy. </br> </br>
-                            <b>-</b>    Visited the New Jersey HQ to identify opportunities in automation leading to new projects.
+      </div>
+    </section>
 
-                            </p>
-                        </div>
-                    </div>
-                    <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                        <div class="timeline-text">
-                            <div class="timeline-date">Aug 2018 - Aug 2020</div>
-                            <h2>Business Analyst</h2>
-                            <h4>Novartis, Hyderabad</h4>
-                            <p>
-                            </br> <b>-</b>    Designed workflows on Alteryx to automate processing of datasets, storing data on Amazon AWS.
-                            </br></br> <b>-</b>    Detailed data transformations in source-to-target mapping documents for business stakeholders and analysts.
-                            </p>                                
-                        </div>
-                    </div>
-                    <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                        <div class="timeline-text">
-                            <div class="timeline-date">Aug 2017 - Aug 2018</div>
-                            <h2>Associate Business Analyst</h2>
-                            <h4>Novartis, Hyderabad</h4>
-                            <p>
-                            </br> <b>-</b>    Data Visualization developer of RAPID (next-gen pharmaceutical reporting) that created Tableau reports for 10 Oncology brands for Leadership and the sales force.                            
-                            </p>
-                        </div>
-                    </div>
-                    <div class="timeline-item left wow slideInLeft" data-wow-delay="0.1s">
-                        <div class="timeline-text">
-                            <div class="timeline-date">2013 - 2017</div>
-                            <h2>Bachelor's of Science, Electronics Engineering </h2>
-                            <h4>NIT Karnataka, Surathkal&nbsp; <i class="fa fa-graduation-cap"></i></h4>
-                            <p>
-                            </br> <b>-</b>    Top 10 Indian University. I also met some of the most talented people I know today. 
-                            </p>
-                        </div>
-                    </div>
-                    <div class="timeline-item right wow slideInRight" data-wow-delay="0.1s">
-                        <div class="timeline-text">
-                            <div class="timeline-date">2009 - 2013</div>
-                            <h2> High School </h2>
-                            <h4> Lincoln Park High School, Chicago&nbsp; <i class="fa fa-child"></i></h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- ======================= STACK ======================= -->
+    <section class="stack" id="stack">
+      <header class="sec-head">
+        <p class="sec-num rv">02 — Stack</p>
+        <h2 class="h2 scramble">My 100% skills.</h2>
+      </header>
+
+      <div class="tools">
+        <article class="tool rv">
+          <div class="tool__demo demo-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="tool__meta"><span class="tool__id">T-01</span><span class="tool__tag">Certified</span></div>
+          <h3>Tableau</h3>
+          <p>I can integrate any type of data and build nearly any kind of report in Tableau. It's my number-one tool, and I'm Tableau certified.</p>
+        </article>
+        <article class="tool rv">
+          <pre class="tool__demo demo-code" aria-hidden="true"><code data-type="SELECT insight
+FROM   data
+WHERE  noise = 0
+ORDER  BY impact DESC;"></code></pre>
+          <div class="tool__meta"><span class="tool__id">T-02</span><span class="tool__tag">Daily driver</span></div>
+          <h3>SQL</h3>
+          <p>The one language that's a pillar of analytics, and a mandatory skill to excel in this field.</p>
+        </article>
+        <article class="tool rv">
+          <div class="tool__demo demo-grid" aria-hidden="true">
+            <span>A</span><span>B</span><span>C</span><span>D</span>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <code>=SUMIFS(Rev, Region, "US")</code>
+          </div>
+          <div class="tool__meta"><span class="tool__id">T-03</span><span class="tool__tag">Pivots · VBA</span></div>
+          <h3>Advanced Excel</h3>
+          <p>Another pillar of analytics. I've spent years working with everything Excel: pivots, macros, VBA, Miner and statistical analysis.</p>
+        </article>
+        <article class="tool rv">
+          <div class="tool__demo demo-loss" aria-hidden="true">
+            <code>&gt;&gt;&gt; model.fit(X, y)</code>
+            <svg viewBox="0 0 200 70" preserveAspectRatio="none"><path pathLength="1" d="M0,8 C30,40 50,52 80,58 S150,64 200,65"/></svg>
+            <span>loss ↓</span>
+          </div>
+          <div class="tool__meta"><span class="tool__id">T-04</span><span class="tool__tag">ML · Automation</span></div>
+          <h3>Python</h3>
+          <p>The current big thing in analytics. The possibilities for analysis, machine learning and automation in Python are endless.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================= CAREER ======================= -->
+    <section class="career" id="career">
+      <header class="sec-head">
+        <p class="sec-num rv">03 — Career</p>
+        <h2 class="h2 scramble">The timeline.</h2>
+      </header>
+
+      <div class="gantt rv" aria-hidden="true">
+        <div class="gantt__axis">
+          <span style="--p:0">2009</span><span style="--p:22.2">2013</span><span style="--p:44.4">2017</span><span style="--p:66.7">2021</span><span style="--p:88.9">2025</span>
         </div>
-        <!-- Job Experience End -->
-        
-        
-        <!-- Banner Start -->
-        <!-- <div class="banner wow zoomIn" data-wow-delay="0.1s">
-            <div class="container">
-                <div class="section-header text-center">
-                    <p>Reasonable Price</p>
-                    <h2>Get A <span>Special</span> Price</h2>
-                </div>
-                <div class="container banner-text">
-                    <p>
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec pretium mi. Curabitur facilisis ornare velit non vulputate. Aliquam metus tortor, auctor id gravida condimentum, viverra quis sem. Curabitur non nisl nec nisi scelerisque maximus. 
-                    </p>
-                    <a class="btn">Pricing Plan</a>
-                </div>
-            </div>
-        </div> -->
-        <!-- Banner End -->
-
-
-        <!-- Portfolio Start -->
-        <div class="portfolio" id="portfolio">
-            <div class="container">
-                <div class="section-header text-center wow zoomIn" data-wow-delay="0.1s">
-                    <p> Projects</p>
-                    <h2>My Portfolio!</h2> 
-                
-                </div>
-                <!-- <div class="about-text">
-                    <p>
-                        Lot of proprietary projects at my Organizations, but just a glimpse at my projects
-                    </p>
-                </div>    -->
-                <div class="container banner-text">
-                    <p style="text-align: center"> Plenty of projects at my Organizations, but just a glimpse at some of my projects across Tableau, Python and some fun!
-                    </p>
-                </br>
-                </div>
-                <div class="row">
-                    <div class="col-12">
-                        <ul id="portfolio-filter">
-                            <li data-filter="*" class="filter-active">All</li>
-                            <li data-filter=".filter-1">Tableau</li>
-                            <li data-filter=".filter-2">Python</li>
-                            <li data-filter=".filter-3">Misc</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="row portfolio-container">
-                    <div class="col-lg-4 col-md-6 col-sm-12 portfolio-item filter-1 wow fadeInUp" data-wow-delay="0.6s">
-                        <div class="portfolio-wrap">
-                            <div class="portfolio-img">
-                                <img src="img/Home.png" alt="Image">
-                            </div>
-                            <div class="portfolio-text">
-                                <h3><a href="https://public.tableau.com/app/profile/sridhar.akella/viz/Book1_17245491120890/Home" target="_blank"> Netflix Dashboard  <small><small><i class="fa fa-link"></i></small></small></a></h3>
-                                <a class="btn" href="img/Netflix1.png" data-lightbox="portfolio">+</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-4 col-sm-12 portfolio-item filter-1 wow fadeInUp" data-wow-delay="0.0s">
-                        <div class="portfolio-wrap">
-                            <div class="portfolio-img">
-                                <img src="img/AccountDashboard.png" alt="Image">
-                            </div>
-                            <div class="portfolio-text">
-                                <h3>Account Dashboard</h3>
-                                <!-- <a class="btn" href="img/AccountDashboard.png" data-lightbox="portfolio">+</a> -->
-                            </div>
-                        </div>
-                    </div>
-                   
-                    <!-- <div class="col-lg-4 col-md-6 col-sm-12 portfolio-item filter-2 wow fadeInUp" data-wow-delay="0.1s">
-                        <div class="portfolio-wrap">
-                            <div class="portfolio-img">
-                                <img src="img/portfolio-2.jpg" alt="Image">
-                            </div>
-                            <div class="portfolio-text">
-                                <h3>Regional Report</h3>
-                                <a class="btn" href="img/portfolio-2.jpg" data-lightbox="portfolio">+</a>
-                            </div>
-                        </div>
-                    </div> -->
-                    <div class="col-lg-4 col-md-6 col-sm-12 portfolio-item filter-3 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="portfolio-wrap">
-                            <div class="portfolio-img">
-                                <img src="img/job_tracker.png" alt="Image">
-                            </div>
-                            <div class="portfolio-text">
-                                <h3>Excel Jobs Tracker (ML)</h3>
-                                <a class="btn" href="img/job_tracker.png" data-lightbox="portfolio">+</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 portfolio-item filter-1 wow fadeInUp" data-wow-delay="0.3s">
-                        <div class="portfolio-wrap">
-                            <div class="portfolio-img">
-                                <img src="img/RAPID.png" alt="Image">
-                            </div>
-                            <div class="portfolio-text">
-                                <h3>RAPID</h3>
-                                <!-- <a class="btn" href="img/RAPID.png" data-lightbox="portfolio">+</a> -->
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 portfolio-item filter-1 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="portfolio-wrap">
-                            <div class="portfolio-img">
-                                <img src="img/Pokedex_Dashboard.png" alt="Image">
-                            </div>
-                            <div class="portfolio-text">
-                                <h3><a href="https://public.tableau.com/views/TheUltimatePokedexDashboard/Pokedex?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank"> Pokemon Dashboard  <small><small><i class="fa fa-link"></i></small></small></a></h3>
-                                <a class="btn" href="img/Pokedex_Dashboard2.png" data-lightbox="portfolio">+</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 portfolio-item filter-3 wow fadeInUp" data-wow-delay="0.5s">
-                        <div class="portfolio-wrap">
-                            <div class="portfolio-img">
-                                <img src="img/powerbi.png" alt="Image">
-                            </div>
-                            <div class="portfolio-text">
-                                <h3>PowerBI Dashboard</h3>
-                                <a class="btn" href="img/powerbi.png" data-lightbox="portfolio">+</a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="col-lg-4 col-md-6 col-sm-12 portfolio-item filter-3 wow fadeInUp" data-wow-delay="0.5s">
-                        <div class="portfolio-wrap">
-                            <div class="portfolio-img">
-                                <img src="img/piano.png" alt="Image">
-                            </div>
-                            <div class="portfolio-text">
-                                <h3><a href="https://drive.google.com/file/d/1Crn6fJzWz_t489SH9zV_O7uEjFiTiKmW/view?usp=sharing" target="_blank"> Learning the Piano  <small><small><i class="fa fa-headphones"></i></small></small></a></h3>
-                                <a class="btn" href="img/piano.png" data-lightbox="portfolio">+</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 portfolio-item filter-3 wow fadeInUp" data-wow-delay="0.5s">
-                        <div class="portfolio-wrap">
-                            <div class="portfolio-img">
-                                <img src="img/travel.png" alt="Image">
-                            </div>
-                            <div class="portfolio-text">
-                                <h3>Travel</h3>
-                                <a class="btn" href="img/travel.png" data-lightbox="portfolio">+</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="gantt__rows">
+          <div class="g-row" data-k="cms"><span class="g-lab">CMS Computers</span><span class="g-trk"><i class="g-bar work" style="--s:94.4;--e:99.4"></i></span></div>
+          <div class="g-row" data-k="had"><span class="g-lab">HA Diamondstar</span><span class="g-trk"><i class="g-bar work" style="--s:87.9;--e:93.5"></i></span></div>
+          <div class="g-row" data-k="umass"><span class="g-lab">UMass Amherst</span><span class="g-trk"><i class="g-bar edu" style="--s:81.5;--e:87.1"></i></span></div>
+          <div class="g-row" data-k="cba"><span class="g-lab">Commonwealth Bank</span><span class="g-trk"><i class="g-bar work" style="--s:73.6;--e:80.6"></i></span></div>
+          <div class="g-row" data-k="nvs"><span class="g-lab">Novartis</span><span class="g-trk"><i class="g-bar work" style="--s:47.7;--e:53.1"></i><i class="g-bar work" style="--s:53.4;--e:64.2"></i><i class="g-bar work" style="--s:64.6;--e:73.4"></i></span></div>
+          <div class="g-row" data-k="nitk"><span class="g-lab">NIT Karnataka</span><span class="g-trk"><i class="g-bar edu" style="--s:22.2;--e:44.4"></i></span></div>
+          <div class="g-row" data-k="lphs"><span class="g-lab">Lincoln Park HS</span><span class="g-trk"><i class="g-bar edu" style="--s:0;--e:22.2"></i></span></div>
         </div>
-        
+        <div class="gantt__legend"><span class="work">Work</span><span class="edu">Education</span><span class="now">Now ↴</span></div>
+      </div>
 
+      <ol class="ledger">
+        <li class="entry rv" data-k="cms">
+          <div class="entry__when">Jan 2026 — Now</div>
+          <div class="entry__main">
+            <h3>Analytics Lead</h3>
+            <p class="entry__org">CMS Computers · Mumbai, India</p>
+            <ul><li>Led machine learning, AI and analytics initiatives at the company, serving as Product and Project Manager for Business Intelligence solutions in the government consulting space.</li></ul>
+          </div>
+          <span class="entry__tag now">Current</span>
+        </li>
+        <li class="entry rv" data-k="had">
+          <div class="entry__when">Nov 2024 — Nov 2025</div>
+          <div class="entry__main">
+            <h3>Software Consultant</h3>
+            <p class="entry__org">HA Diamondstar · Fairfax, VA</p>
+            <ul><li>Moved a healthcare client's reporting suite from Excel to Power BI to analyse product sales performance and execution planning.</li></ul>
+          </div>
+          <span class="entry__tag">Healthcare</span>
+        </li>
+        <li class="entry rv" data-k="umass">
+          <div class="entry__when">Sep 2023 — Sep 2024</div>
+          <div class="entry__main">
+            <h3>MS, Business Analytics</h3>
+            <p class="entry__org">University of Massachusetts Amherst</p>
+            <ul>
+              <li>Graduated with a major in Data Science, upskilling in the latest technologies, especially machine learning and AI.</li>
+              <li>Also worked part-time with UMass Auxiliary Services, as a sushi chef among other roles.</li>
+            </ul>
+          </div>
+          <span class="entry__tag edu">Education</span>
+        </li>
+        <li class="entry rv" data-k="cba">
+          <div class="entry__when">Apr 2022 — Jul 2023</div>
+          <div class="entry__main">
+            <h3>Senior Analyst, Finance</h3>
+            <p class="entry__org">Commonwealth Bank of Australia · Bangalore</p>
+            <ul>
+              <li>Fraud analytics: built financial dashboards in Tableau to analyse risk metrics of the bank's customers, after modelling the data in MySQL Workbench. Won Excellence Awards and generated cost savings.</li>
+              <li>Digital analytics: customer segmentation in Python to understand customer churn.</li>
+            </ul>
+          </div>
+          <span class="entry__tag">Banking</span>
+        </li>
+        <li class="entry rv" data-k="nvs">
+          <div class="entry__when">Aug 2020 — Apr 2022</div>
+          <div class="entry__main">
+            <h3>Senior Analyst, Commercial Analytics</h3>
+            <p class="entry__org">Novartis · Hyderabad</p>
+            <ul>
+              <li>Led the Account Master team, in partnership with IQVIA, to create the "Account Dashboard" in Tableau, improving business understanding of 1,000+ hospitals and 20,000+ physicians in the US.</li>
+              <li>Implemented a comprehensive reporting suite for US Commercial Analytics (General Healthcare &amp; Oncology) and recommended business strategy.</li>
+              <li>Visited the New Jersey HQ to identify automation opportunities, which led to new projects.</li>
+            </ul>
+          </div>
+          <span class="entry__tag">Pharma</span>
+        </li>
+        <li class="entry rv" data-k="nvs">
+          <div class="entry__when">Aug 2018 — Aug 2020</div>
+          <div class="entry__main">
+            <h3>Business Analyst</h3>
+            <p class="entry__org">Novartis · Hyderabad</p>
+            <ul>
+              <li>Designed Alteryx workflows to automate dataset processing, storing data on Amazon AWS.</li>
+              <li>Detailed data transformations in source-to-target mapping documents for business stakeholders and analysts.</li>
+            </ul>
+          </div>
+          <span class="entry__tag">Pharma</span>
+        </li>
+        <li class="entry rv" data-k="nvs">
+          <div class="entry__when">Aug 2017 — Aug 2018</div>
+          <div class="entry__main">
+            <h3>Associate Business Analyst</h3>
+            <p class="entry__org">Novartis · Hyderabad</p>
+            <ul><li>Data visualisation developer on RAPID, next-gen pharmaceutical reporting, creating Tableau reports for 10 oncology brands for leadership and the sales force.</li></ul>
+          </div>
+          <span class="entry__tag">Pharma</span>
+        </li>
+        <li class="entry rv" data-k="nitk">
+          <div class="entry__when">2013 — 2017</div>
+          <div class="entry__main">
+            <h3>BS, Electronics Engineering</h3>
+            <p class="entry__org">NIT Karnataka, Surathkal</p>
+            <ul><li>A top-10 Indian university, where I also met some of the most talented people I know today.</li></ul>
+          </div>
+          <span class="entry__tag edu">Education</span>
+        </li>
+        <li class="entry rv" data-k="lphs">
+          <div class="entry__when">2009 — 2013</div>
+          <div class="entry__main">
+            <h3>High School</h3>
+            <p class="entry__org">Lincoln Park High School, Chicago</p>
+          </div>
+          <span class="entry__tag edu">Education</span>
+        </li>
+      </ol>
+    </section>
 
-        <!-- Testimonial Start -->
-        <div class="testimonial wow fadeInUp" data-wow-delay="0.6s" id="review">
-            <div class="container">
-                <div class="testimonial-icon">
-                    <i class="fa fa-quote-left"></i>
-                </div>
-                <div class="owl-carousel testimonials-carousel">
-                    <div class="testimonial-item">
-                        <div class="testimonial-img">
-                            <img src="img/Testimonial_Mom.png" alt="Image">
-                        </div>
-                        <div class="testimonial-text">
-                            <p>
-                                Sridhar is really the best. There is nothing he can't do
-                            </p>
-                            <h3>My Mom</h3>
-                            <h4>Mother</h4>
-                        </div>
-                    </div>
-                    <div class="testimonial-item">
-                        <div class="testimonial-img">
-                            <img src="img/testimonial-2.jpg" alt="Image">
-                        </div>
-                        <div class="testimonial-text">
-                            <p>
-                                Watch where you're going, buddy!
-                            </p>
-                            <h3>Random guy on the street</h3>
-                            <h4>Pedestrian</h4>
-                        </div>
-                    </div>
-                    <!-- <div class="testimonial-item">
-                        <div class="testimonial-img">
-                            <img src="img/Testimonial_Riki.png" alt="Image">
-                        </div>
-                        <div class="testimonial-text">
-                            <p>
-                                <u>An actual testimonial</u>
-                            </p>
-                            <p>
-                                Sridhar was a pleasure to work with. He is analytical, creative and puts in the work to ensure projects are complete
-                            </p>
-                            <h3>Riki Lippel</h3>
-                            <h4>Associate Director, Commercial Analytics @ Novartis</h4>
-                        </div>
-                    </div> -->
-                </div>
-            </div>
+    <!-- ======================= WORK ======================= -->
+    <section class="work" id="work">
+      <header class="sec-head sec-head--row">
+        <div>
+          <p class="sec-num rv">04 — Work</p>
+          <h2 class="h2 scramble">Selected projects.</h2>
+          <p class="sec-sub rv">Plenty of projects live inside my organisations. Here's a glimpse across Tableau, Power BI, Excel, and some fun.</p>
         </div>
-        <!-- Testimonial End -->
-
-
-        <!-- Team Start -->
-        <!-- <div class="team" id="team">
-            <div class="container">
-                <div class="section-header text-center wow zoomIn" data-wow-delay="0.1s">
-                    <p>My Team</p>
-                    <h2>Expert Team Members</h2>
-                </div>
-                <div class="row">
-                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.0s">
-                        <div class="team-item">
-                            <div class="team-img">
-                                <img src="img/team-1.jpg" alt="Image">
-                            </div>
-                            <div class="team-text">
-                                <h2>Mollie Ross</h2>
-                                <h4>Web Designer</h4>
-                                <p>
-                                    Lorem ipsum dolor sit amet consec adipis elit. Etiam accum lacus
-                                </p>
-                                <div class="team-social">
-                                    <a class="btn" href=""><i class="fab fa-twitter"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-facebook-f"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-linkedin-in"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-instagram"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="team-item">
-                            <div class="team-img">
-                                <img src="img/team-2.jpg" alt="Image">
-                            </div>
-                            <div class="team-text">
-                                <h2>Dylan Adams</h2>
-                                <h4>Web Developer</h4>
-                                <p>
-                                    Lorem ipsum dolor sit amet consec adipis elit. Etiam accum lacus
-                                </p>
-                                <div class="team-social">
-                                    <a class="btn" href=""><i class="fab fa-twitter"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-facebook-f"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-linkedin-in"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-instagram"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="team-item">
-                            <div class="team-img">
-                                <img src="img/team-3.jpg" alt="Image">
-                            </div>
-                            <div class="team-text">
-                                <h2>Jennifer Page</h2>
-                                <h4>Apps Designer</h4>
-                                <p>
-                                    Lorem ipsum dolor sit amet consec adipis elit. Etiam accum lacus
-                                </p>
-                                <div class="team-social">
-                                    <a class="btn" href=""><i class="fab fa-twitter"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-facebook-f"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-linkedin-in"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-instagram"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.6s">
-                        <div class="team-item">
-                            <div class="team-img">
-                                <img src="img/team-4.jpg" alt="Image">
-                            </div>
-                            <div class="team-text">
-                                <h2>Josh Dunn</h2>
-                                <h4>Apps Developer</h4>
-                                <p>
-                                    Lorem ipsum dolor sit amet consec adipis elit. Etiam accum lacus
-                                </p>
-                                <div class="team-social">
-                                    <a class="btn" href=""><i class="fab fa-twitter"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-facebook-f"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-linkedin-in"></i></a>
-                                    <a class="btn" href=""><i class="fab fa-instagram"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-        <!-- Team End -->
-        
-        
-        <!-- Contact Start -->
-        <!-- <div class="contact wow fadeInUp" data-wow-delay="0.1s" id="contact">
-            <div class="container-fluid">
-                <div class="container">
-                    <div class="row align-items-center">
-                        <div class="col-md-4"></div>
-                        <div class="col-md-8">
-                            <div class="contact-form">
-                                <div id="success"></div>
-                                <form name="sentMessage" id="contactForm" novalidate="novalidate">
-                                    <div class="control-group">
-                                        <input type="text" class="form-control" id="name" placeholder="Your Name" required="required" data-validation-required-message="Please enter your name" />
-                                        <p class="help-block"></p>
-                                    </div>
-                                    <div class="control-group">
-                                        <input type="email" class="form-control" id="email" placeholder="Your Email" required="required" data-validation-required-message="Please enter your email" />
-                                        <p class="help-block"></p>
-                                    </div>
-                                    <div class="control-group">
-                                        <input type="text" class="form-control" id="subject" placeholder="Subject" required="required" data-validation-required-message="Please enter a subject" />
-                                        <p class="help-block"></p>
-                                    </div>
-                                    <div class="control-group">
-                                        <textarea class="form-control" id="message" placeholder="Message" required="required" data-validation-required-message="Please enter your message"></textarea>
-                                        <p class="help-block"></p>
-                                    </div>
-                                    <div>
-                                        <button class="btn" type="submit" id="sendMessageButton">Send Message</button>
-                                    </div>
-                                    
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-        <!-- Contact End -->
-
-
-        <!-- Blog Start -->
-        <!-- <div class="blog" id="blog">
-            <div class="container">
-                <div class="section-header text-center wow zoomIn" data-wow-delay="0.1s">
-                    <p>From Blog</p>
-                    <h2>Latest Articles</h2>
-                </div>
-                <div class="row">
-                    <div class="col-lg-6">
-                        <div class="blog-item wow fadeInUp" data-wow-delay="0.1s">
-                            <div class="blog-img">
-                                <img src="img/blog-1.jpg" alt="Blog">
-                            </div>
-                            <div class="blog-text">
-                                <h2>Lorem ipsum dolor sit amet</h2>
-                                <div class="blog-meta">
-                                    <p><i class="far fa-user"></i>Admin</p>
-                                    <p><i class="far fa-list-alt"></i>Web Design</p>
-                                    <p><i class="far fa-calendar-alt"></i>01-Jan-2045</p>
-                                    <p><i class="far fa-comments"></i>5</p>
-                                </div>
-                                <p>
-                                    Lorem ipsum dolor sit amet elit. Nullam commodo mattis mi. Nullam eu erat lectus. Proin viverra risus vitae luctus. Proin ut ante, vitae sapien. Fusce sem ac erat rhoncus, ornare mattis nisl massa et eros vitae pulvin
-                                </p>
-                                <a class="btn" href="">Read More <i class="fa fa-angle-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="blog-item wow fadeInUp" data-wow-delay="0.3s">
-                            <div class="blog-img">
-                                <img src="img/blog-2.jpg" alt="Blog">
-                            </div>
-                            <div class="blog-text">
-                                <h2>Lorem ipsum dolor sit amet</h2>
-                                <div class="blog-meta">
-                                    <p><i class="far fa-user"></i>Admin</p>
-                                    <p><i class="far fa-list-alt"></i>Apps Design</p>
-                                    <p><i class="far fa-calendar-alt"></i>01-Jan-2045</p>
-                                    <p><i class="far fa-comments"></i>10</p>
-                                </div>
-                                <p>
-                                    Lorem ipsum dolor sit amet elit. Nullam commodo mattis mi. Nullam eu erat lectus. Proin viverra risus vitae luctus. Proin ut ante, vitae sapien. Fusce sem ac erat rhoncus, ornare mattis nisl massa et eros vitae pulvin
-                                </p>
-                                <a class="btn" href="">Read More <i class="fa fa-angle-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-        <!-- Blog End -->
-
-
-        <!-- Footer Start -->
-        <div class="footer wow fadeIn" data-wow-delay="0.3s">
-            <div class="container-fluid">
-                <div class="container">
-                    <div class="footer-info">
-                        <h2>Sridhar Akella</h2>
-                        <h3>279 Amherst Road, Sunderland, MA, USA</h3>
-                        <div class="hero-content">
-                            <div class="hero-btn">
-                                <a class="btn" href="https://calendly.com/sridhar-akelladc" target="_blank"> <u>Setup some time to chat on Calendly</u> <i class="fa fa-calendar" aria-hidden="true"></i></a>
-                                <!-- <a class="btn" href="https://drive.google.com/file/d/1pl__NUCbOhivehtYfR0e1fp6gNG__1YP/view?usp=sharing">Download CV</a> -->
-                            </div>
-                        </div>
-
-                        <div class="footer-menu">
-                            <p><a href="Tel:+1-413-325-4756"> +1-413-325-4756 </a>
-                            <p><a href="Mailto:sridhar.akelladc@gmail.com"> sridhar.akelladc@gmail.com </a> </p>
-                        </div>
-                        <div class="footer-social">
-                            <!-- <a href=""><i class="fab fa-twitter"></i></a> -->
-                            <!-- <a href=""><i class="fab fa-facebook-f"></i></a> -->
-                            <a href="https://github.com/sridhar3akella" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://linkedin.com/in/sridhar3akella" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="https://www.instagram.com/sridhar3akella/?hl=en" target="_blank"><i class="fab fa-instagram"></i></a>
-                            
-                        </div>
-                    </div>
-                </div>
-                <div class="container copyright">
-                    <p>&copy; <a href="#">Sridhar's Portfolio</a>, Rights Reserved | HTML Codex</a></p>
-                </div>
-            </div>
+        <div class="filters rv" role="tablist" aria-label="Filter projects">
+          <button class="is-on" data-f="all" role="tab" aria-selected="true">All <i>8</i></button>
+          <button data-f="tableau" role="tab" aria-selected="false">Tableau <i>4</i></button>
+          <button data-f="bi" role="tab" aria-selected="false">Power BI · Excel <i>2</i></button>
+          <button data-f="life" role="tab" aria-selected="false">Off the clock <i>2</i></button>
         </div>
-        <!-- Footer End -->
-        
-        
-        <!-- Back to top button -->
-        <a href="#" class="btn back-to-top"><i class="fa fa-chevron-up"></i></a>
-        
-        
-        <!-- Pre Loader -->
-        <div id="loader" class="show">
-            <div class="loader"></div>
+      </header>
+
+      <div class="grid">
+        <article class="card card--wide rv" data-c="tableau" data-imgs="assets/work/netflix.webp|assets/work/netflix-2.webp" data-link="https://public.tableau.com/app/profile/sridhar.akella/viz/Book1_17245491120890/Home">
+          <button class="card__img" aria-label="Open Netflix Dashboard"><img src="assets/work/netflix-2.webp" alt="Netflix dashboard in Tableau" loading="lazy"></button>
+          <div class="card__meta"><span>01 · Tableau Public</span><a href="https://public.tableau.com/app/profile/sridhar.akella/viz/Book1_17245491120890/Home" target="_blank" rel="noopener">Live ↗</a></div>
+          <h3>Netflix Dashboard</h3>
+        </article>
+        <article class="card rv" data-c="tableau" data-imgs="assets/work/pokedex.webp|assets/work/pokedex-2.webp" data-link="https://public.tableau.com/views/TheUltimatePokedexDashboard/Pokedex?:language=en-US&amp;:sid=&amp;:redirect=auth&amp;:display_count=n&amp;:origin=viz_share_link">
+          <button class="card__img" aria-label="Open Pokémon Dashboard"><img src="assets/work/pokedex.webp" alt="The Ultimate Pokédex dashboard in Tableau" loading="lazy"></button>
+          <div class="card__meta"><span>02 · Tableau Public</span><a href="https://public.tableau.com/views/TheUltimatePokedexDashboard/Pokedex?:language=en-US&amp;:sid=&amp;:redirect=auth&amp;:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noopener">Live ↗</a></div>
+          <h3>Pokémon Dashboard</h3>
+        </article>
+        <article class="card rv" data-c="tableau" data-imgs="assets/work/account.webp">
+          <button class="card__img" aria-label="Open Account Dashboard"><img src="assets/work/account.webp" alt="Account Dashboard landing page" loading="lazy"></button>
+          <div class="card__meta"><span>03 · Tableau · Novartis</span></div>
+          <h3>Account Dashboard</h3>
+        </article>
+        <article class="card rv" data-c="tableau" data-imgs="assets/work/rapid.webp">
+          <button class="card__img" aria-label="Open RAPID"><img src="assets/work/rapid.webp" alt="RAPID pharmaceutical reporting dashboard" loading="lazy"></button>
+          <div class="card__meta"><span>04 · Tableau · Novartis</span></div>
+          <h3>RAPID</h3>
+        </article>
+        <article class="card rv" data-c="bi" data-imgs="assets/work/powerbi.webp">
+          <button class="card__img" aria-label="Open Power BI Dashboard"><img src="assets/work/powerbi.webp" alt="Competitive marketing analysis report in Power BI" loading="lazy"></button>
+          <div class="card__meta"><span>05 · Power BI</span></div>
+          <h3>Power BI Dashboard</h3>
+        </article>
+        <article class="card rv" data-c="bi" data-imgs="assets/work/jobs.webp">
+          <button class="card__img" aria-label="Open Excel Jobs Tracker"><img src="assets/work/jobs.webp" alt="Excel jobs tracker" loading="lazy"></button>
+          <div class="card__meta"><span>06 · Excel · ML</span></div>
+          <h3>Excel Jobs Tracker</h3>
+        </article>
+        <article class="card rv" data-c="life" data-imgs="assets/work/piano.webp" data-link="https://drive.google.com/file/d/1Crn6fJzWz_t489SH9zV_O7uEjFiTiKmW/view?usp=sharing">
+          <button class="card__img" aria-label="Open Learning the Piano"><img src="assets/work/piano.webp" alt="A red digital piano" loading="lazy"></button>
+          <div class="card__meta"><span>07 · Off the clock</span><a href="https://drive.google.com/file/d/1Crn6fJzWz_t489SH9zV_O7uEjFiTiKmW/view?usp=sharing" target="_blank" rel="noopener">Listen ↗</a></div>
+          <h3>Learning the Piano</h3>
+        </article>
+        <article class="card rv" data-c="life" data-imgs="assets/work/travel.webp">
+          <button class="card__img" aria-label="Open Travel"><img src="assets/work/travel.webp" alt="Sridhar on a road trip" loading="lazy"></button>
+          <div class="card__meta"><span>08 · Off the clock</span></div>
+          <h3>Travel</h3>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================= COVERAGE ======================= -->
+    <section class="coverage" id="coverage">
+      <header class="sec-head">
+        <p class="sec-num rv">05 — Coverage</p>
+        <h2 class="h2 scramble">Analyst ratings.</h2>
+      </header>
+
+      <div class="ratings">
+        <article class="rating rv">
+          <div class="rating__top">
+            <img src="assets/ref-mom.webp" alt="" width="200" height="200" loading="lazy">
+            <div><h3>My Mom</h3><p>Mother · Coverage since day one</p></div>
+            <span class="rating__badge buy">Strong buy</span>
+          </div>
+          <blockquote>“Sridhar is really the best. There is nothing he can't do.”</blockquote>
+          <div class="rating__foot"><span>Price target</span><b>∞</b><span>Conviction</span><b class="meter" style="--m:100"><i></i></b></div>
+        </article>
+        <article class="rating rv">
+          <div class="rating__top">
+            <img src="assets/ref-street.webp" alt="" width="200" height="200" loading="lazy">
+            <div><h3>Random guy on the street</h3><p>Pedestrian · One-time interaction</p></div>
+            <span class="rating__badge hold">Hold</span>
+          </div>
+          <blockquote>“Watch where you're going, buddy!”</blockquote>
+          <div class="rating__foot"><span>Price target</span><b>Under review</b><span>Conviction</span><b class="meter" style="--m:35"><i></i></b></div>
+        </article>
+      </div>
+      <p class="disclaimer rv">Ratings are unsolicited. Past performance is not indicative of future results, except in this case.</p>
+    </section>
+
+    <!-- ======================= CONTACT ======================= -->
+    <section class="contact" id="contact">
+      <div class="contact__inner">
+        <p class="sec-num rv">06 — Contact</p>
+        <h2 class="contact__title scramble">Let's find the signal in your noise.</h2>
+        <div class="contact__actions rv">
+          <a class="btn btn--lg" href="https://calendly.com/sridhar-akelladc" target="_blank" rel="noopener">Set up a chat on Calendly <span class="btn__ic">↗</span></a>
+          <a class="btn btn--ghost btn--lg" href="mailto:sridhar.akelladc@gmail.com">sridhar.akelladc@gmail.com</a>
         </div>
+        <ul class="socials rv">
+          <li><a href="https://www.linkedin.com/in/akellasridhar/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/sridhar3akella" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.instagram.com/sridhar3akella/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+        <div class="v1 rv">
+          <img src="assets/memoji.webp" alt="" width="200" height="200" loading="lazy">
+          <p><b>v1.0 me</b> says hi. Some things never change.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        
-        <!-- JavaScript Libraries -->
-        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-        <script src="lib/easing/easing.min.js"></script>
-        <script src="lib/wow/wow.min.js"></script>
-        <script src="lib/waypoints/waypoints.min.js"></script>
-        <script src="lib/typed/typed.min.js"></script>
-        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-        <script src="lib/isotope/isotope.pkgd.min.js"></script>
-        <script src="lib/lightbox/js/lightbox.min.js"></script>
-        
-        <!-- Contact Javascript File -->
-        <script src="mail/jqBootstrapValidation.min.js"></script>
-        <script src="mail/contact.js"></script>
+  <footer class="footer">
+    <span>© <span id="yr">2026</span> Sridhar Akella</span>
+    <span class="footer__mid">Hyderabad · <span id="clock">--:--</span> IST · <span class="up">▲ open to conversations</span></span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 
-        <!-- Template Javascript -->
-        <script src="js/main.js"></script>
-    </body>
+  <!-- Lightbox -->
+  <div class="lb" role="dialog" aria-modal="true" aria-label="Project preview" hidden>
+    <button class="lb__x" aria-label="Close">✕</button>
+    <button class="lb__nav lb__prev" aria-label="Previous image">←</button>
+    <figure class="lb__fig"><img alt=""><figcaption><span class="lb__cap"></span><a class="lb__link" target="_blank" rel="noopener">Open live ↗</a></figcaption></figure>
+    <button class="lb__nav lb__next" aria-label="Next image">→</button>
+  </div>
+
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
 </html>
