@@ -160,7 +160,7 @@
   function startDre() {
     walker.classList.add('lit'); dogNose.setAttribute('aria-pressed', 'true');
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + STILL_DRE + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + STILL_DRE + '?autoplay=1&start=33&playsinline=1&rel=0&modestbranding=1';
     f.title = 'Still D.R.E. — Dr. Dre ft. Snoop Dogg';
     f.allow = 'autoplay; encrypted-media; picture-in-picture';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
