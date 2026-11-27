@@ -4,39 +4,12 @@
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var GLYPHS = '01<>/[]{}=+-*%#$&ΣΔμσβα∑∫≈';
 
   /* ---------- smooth scroll ---------- */
   var lenis = null;
   if (!reduce && window.Lenis) {
     lenis = new window.Lenis({ lerp: 0.11, smoothWheel: true, anchors: { offset: -70 }, autoRaf: true });
   }
-
-  /* ---------- text scramble ---------- */
-  function scramble(el, finalText, opts) {
-    opts = opts || {};
-    var dur = opts.duration || 900, start = null, len = finalText.length;
-    var order = [];
-    for (var i = 0; i < len; i++) order.push(Math.random() * 0.55 + (i / len) * 0.45);
-    if (reduce) { el.textContent = finalText; return; }
-    function frame(t) {
-      if (!start) start = t;
-      var k = (t - start) / dur, out = '';
-      for (var i = 0; i < len; i++) {
-        var c = finalText[i];
-        if (c === ' ' || k >= order[i]) out += c;
-        else out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      }
-      el.textContent = out;
-      if (k < 1) requestAnimationFrame(frame); else el.textContent = finalText;
-    }
-    requestAnimationFrame(frame);
-  }
-
-  document.querySelectorAll('.scramble').forEach(function (el) {
-    el.dataset.text = el.textContent;
-    el.setAttribute('aria-label', el.textContent);
-  });
 
   /* ---------- counters ---------- */
   function countUp(el) {
@@ -74,7 +47,8 @@
     var roles = roleEl.dataset.roles.split('|'), ri = 0;
     setInterval(function () {
       ri = (ri + 1) % roles.length;
-      scramble(roleEl, roles[ri], { duration: 700 });
+      roleEl.classList.add('out');
+      setTimeout(function () { roleEl.textContent = roles[ri]; roleEl.classList.remove('out'); }, 350);
     }, 2800);
   }
 
@@ -91,7 +65,6 @@
       if (!e.isIntersecting) return;
       var el = e.target;
       el.classList.add('in');
-      if (el.classList.contains('scramble')) scramble(el, el.dataset.text, { duration: 1000 });
       if (el.classList.contains('bars')) {
         el.querySelectorAll('.bar').forEach(function (b) { b.classList.add('in'); });
         el.querySelectorAll('.num').forEach(countUp);
@@ -101,7 +74,7 @@
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
-  document.querySelectorAll('.rv, .scramble, .bars, .gantt, .demo-code').forEach(function (el) {
+  document.querySelectorAll('.rv, .bars, .gantt, .demo-code').forEach(function (el) {
     if (el.closest('.hero')) return;
     io.observe(el);
   });
@@ -241,30 +214,10 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('section[id]').forEach(function (s) { secIO.observe(s); });
 
-  /* ---------- crosshair + sprite parallax (desktop) ---------- */
+  /* ---------- sprite parallax (desktop) ---------- */
   if (fine && !reduce) {
-    var xh = document.querySelector('.xhair');
-    var xv = xh.querySelector('.xhair__v'), xhh = xh.querySelector('.xhair__h'), tag = xh.querySelector('.xhair__tag');
-    var sprite = document.querySelector('.sprite');
-    var mx = 0, my = 0, pending = false, spx = 0, spT = 0;
-    window.addEventListener('mousemove', function (e) {
-      mx = e.clientX; my = e.clientY;
-      if (!xh.classList.contains('on')) xh.classList.add('on');
-      xh.classList.toggle('is-link', !!e.target.closest('a, button'));
-      spT = (e.clientX / innerWidth - 0.5) * 14;
-      if (!pending) { pending = true; requestAnimationFrame(draw); }
-    }, { passive: true });
-    document.addEventListener('mouseleave', function () { xh.classList.remove('on'); });
-    function draw() {
-      pending = false;
-      xv.style.transform = 'translateX(' + mx + 'px)';
-      xhh.style.transform = 'translateY(' + my + 'px)';
-      var tx = mx + 14, ty = my + 14;
-      if (tx > innerWidth - 130) tx = mx - 124;
-      if (ty > innerHeight - 30) ty = my - 30;
-      tag.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
-      tag.textContent = 'x ' + Math.round(mx) + ' · y ' + Math.round(my + window.scrollY);
-    }
+    var sprite = document.querySelector('.sprite'), spx = 0, spT = 0;
+    window.addEventListener('mousemove', function (e) { spT = (e.clientX / innerWidth - 0.5) * 14; }, { passive: true });
     (function sp() {
       spx += (spT - spx) * 0.06;
       if (sprite && Math.abs(spT - spx) > 0.01) sprite.style.setProperty('--px', spx.toFixed(2) + 'px');
