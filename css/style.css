@@ -153,8 +153,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .rv.in { opacity: 1; transform: none; }
 
 /* ---------- layout ---------- */
-section { position: relative; padding: clamp(76px, 9vw, 128px) var(--gut); }
-.sec-head { margin-bottom: clamp(36px, 5vw, 64px); }
+section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
+.sec-head { margin-bottom: clamp(28px, 4vw, 52px); }
 .sec-head--row { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; }
 .sec-num { margin: 0 0 14px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .h2 {
@@ -287,9 +287,8 @@ section { position: relative; padding: clamp(76px, 9vw, 128px) var(--gut); }
 .about__photo { margin: 0; }
 .about__photo img {
   width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; border-radius: var(--r);
-  border: 1px solid var(--line); filter: grayscale(.85) contrast(1.05); transition: filter .8s var(--ease);
+  border: 1px solid var(--line);
 }
-.about__photo:hover img { filter: none; }
 .about__photo figcaption { margin-top: 10px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
 .about__photo figcaption span { color: var(--accent); margin-right: 6px; }
 .lead { margin: 0 0 16px; font: 400 clamp(21px, 2vw, 28px)/1.35 var(--serif); letter-spacing: -.01em; }
@@ -479,7 +478,7 @@ section { position: relative; padding: clamp(76px, 9vw, 128px) var(--gut); }
 .meter { position: relative; height: 8px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
 .meter i { position: absolute; inset: 0; width: calc(var(--m) * 1%); background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 1.4s var(--snap) .3s; }
 .rating.in .meter i { transform: scaleX(1); }
-.coverage { padding-bottom: clamp(36px, 4vw, 56px); }
+.coverage { padding-bottom: clamp(24px, 3vw, 40px); }
 .disclaimer { margin: 22px 0 0; font: 400 11.5px/1.4 var(--mono); color: var(--muted); }
 
 /* ---------- contact ---------- */
@@ -589,7 +588,7 @@ section { position: relative; padding: clamp(76px, 9vw, 128px) var(--gut); }
 
 /* education icons */
 .entry__tag { display: inline-flex; align-items: center; gap: 6px; }
-.ic { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.emo { font-size: 13px; line-height: 1; }
 
 /* ---------- the rain (hero easter egg) ---------- */
 .hero > *:not(.rain) { position: relative; z-index: 1; }
@@ -618,3 +617,33 @@ section { position: relative; padding: clamp(76px, 9vw, 128px) var(--gut); }
 }
 .rainbtn:hover::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .rain { display: none; } }
+
+/* skills card */
+.skills { margin-top: 32px; padding: 24px 24px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.skills__head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.skills__head h3 { margin: 0; font: 450 24px/1.15 var(--serif); }
+.skills__head p { margin: 0; font-size: 14px; color: var(--muted); }
+.skills .footnote { margin-top: 14px; }
+
+/* timeline: scroll sideways on narrow screens */
+.gantt__hint { display: none; margin: 0 0 10px; font: 400 11.5px/1 var(--mono); color: var(--accent); }
+.gantt__scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+
+@media (max-width: 640px) {
+  .lead { font-size: 20px; }
+  .skills { padding: 18px 16px 14px; }
+  .bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k v" "t t"; gap: 6px 10px; }
+  .bar__k { grid-area: k; font-size: 14px; }
+  .bar__v { grid-area: v; }
+  .bar__t { grid-area: t; }
+  .bars { gap: 16px; padding-bottom: 6px; }
+  .bars__axis { display: none; }
+  .gantt__hint { display: block; }
+  .gantt__inner { min-width: 640px; }
+  .gantt__axis, .gantt__legend { margin-left: 150px !important; }
+  .g-row { grid-template-columns: 150px minmax(0, 1fr) !important; }
+  .g-lab { font-size: 11.5px !important; position: sticky; left: 0; z-index: 2; background: var(--card); box-shadow: 8px 0 8px -6px var(--card); }
+  .g-row.hl .g-lab { background: var(--card); }
+  .gantt__rows::before { left: calc(150px + (100% - 150px) * .994) !important; }
+  .gantt__axis span:nth-child(even) { display: inline !important; }
+}

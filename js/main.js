@@ -45,7 +45,7 @@
   /* ---------- the rain: bills by default; the little button cycles it ---------- */
   var KINDS = {
     bill: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'%3E%3Crect x='1' y='1' width='62' height='30' rx='3' fill='%2386b56a' stroke='%23476b34' stroke-width='2'/%3E%3Crect x='6' y='5' width='52' height='22' rx='2' fill='none' stroke='%23e6f0d8' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='16' r='8' fill='%23e6f0d8'/%3E%3Ctext x='32' y='20.5' font-family='Georgia,serif' font-size='12' font-weight='700' text-anchor='middle' fill='%23476b34'%3E%24%3C/text%3E%3C/svg%3E\")",
-    cricket: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23b3241c'/%3E%3Ccircle cx='14' cy='13' r='6' fill='%23ffffff' opacity='.18'/%3E%3Cpath d='M9 6c7 7 7 21 0 28M31 6c-7 7-7 21 0 28' fill='none' stroke='%23f5efe4' stroke-width='1.6' stroke-dasharray='2 2'/%3E%3C/svg%3E\")",
+    cricket: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23d9493c'/%3E%3Cstop offset='.6' stop-color='%23a51f17'/%3E%3Cstop offset='1' stop-color='%236e130e'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='20' r='18' fill='url(%23g)'/%3E%3Cg transform='rotate(-35 20 20)'%3E%3Cpath d='M2.5 18.2h35M2.5 21.8h35' stroke='%23f4e9d8' stroke-width='1.1'/%3E%3Cpath d='M5 16.6v1.6M8 16.4v1.8M11 16.3v1.9M14 16.2v2M17 16.2v2M20 16.2v2M23 16.2v2M26 16.2v2M29 16.3v1.9M32 16.4v1.8M35 16.6v1.6M5 21.8v1.6M8 21.8v1.8M11 21.8v1.9M14 21.8v2M17 21.8v2M20 21.8v2M23 21.8v2M26 21.8v2M29 21.8v1.9M32 21.8v1.8M35 21.8v1.6' stroke='%23f4e9d8' stroke-width='.8'/%3E%3C/g%3E%3Cellipse cx='13' cy='11' rx='5' ry='3' fill='%23fff' opacity='.22' transform='rotate(-30 13 11)'/%3E%3C/svg%3E\")",
     basketball: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23e57a2e' stroke='%23422' stroke-width='1.6'/%3E%3Cpath d='M2 20h36M20 2v36M7 7c6 5 6 21 0 26M33 7c-6 5-6 21 0 26' fill='none' stroke='%23422' stroke-width='1.6'/%3E%3C/svg%3E\")"
   };
   var ORDER = ['bill', 'cricket', 'basketball'];
@@ -57,11 +57,11 @@
     if (!rainEl || reduce) return;
     var n = innerWidth < 700 ? 8 : 14, html = '';
     for (var i = 0; i < n; i++) {
-      var w = kind === 'bill' ? 34 + Math.random() * 18 : 16 + Math.random() * 12;
+      var w = kind === 'bill' ? 34 + Math.random() * 18 : 22 + Math.random() * 12;
       html += '<span class="drop" style="--x:' + (Math.random() * 96).toFixed(1) + '%;--w:' + w.toFixed(0) + 'px;' +
         '--t:' + (9 + Math.random() * 8).toFixed(1) + 's;--dl:-' + (Math.random() * 16).toFixed(1) + 's;' +
         '--st:' + (2.4 + Math.random() * 2).toFixed(1) + 's;--r:' + (kind === 'bill' ? 28 : 160).toFixed(0) + 'deg;' +
-        '--o:' + (0.35 + Math.random() * 0.3).toFixed(2) + '"><i></i></span>';
+        '--o:' + ((kind === 'bill' ? 0.35 : 0.6) + Math.random() * 0.3).toFixed(2) + '"><i></i></span>';
     }
     rainEl.style.setProperty('--img', KINDS[kind]);
     rainEl.style.setProperty('--h', hero.offsetHeight + 'px');
@@ -140,6 +140,11 @@
       })();
     })();
   }
+
+  /* ---------- timeline: on phones, open at the recent end ---------- */
+  var gs = document.querySelector('.gantt__scroll');
+  function gEnd() { if (gs && gs.scrollWidth > gs.clientWidth) gs.scrollLeft = gs.scrollWidth; }
+  gEnd(); window.addEventListener('load', gEnd);
 
   /* ---------- career: link ledger rows to gantt rows ---------- */
   var gRows = {};
