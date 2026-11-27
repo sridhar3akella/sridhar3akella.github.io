@@ -614,8 +614,20 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 @media (hover: hover) { .rainbtn:hover { border-color: var(--accent); transform: rotate(-20deg) scale(1.12); } }
 .rainbtn:active { transform: scale(.9); }
 .rainbtn::before { content: ""; position: absolute; inset: -8px; } /* bigger tap target */
+/* tiny "cycle" badge so it reads as switchable */
+.rainbtn::after {
+  content: "↻"; position: absolute; right: -5px; bottom: -5px;
+  width: 15px; height: 15px; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 700 10px/1 var(--sans); color: #fff; background: var(--accent);
+  box-shadow: 0 0 0 2px var(--card);
+  transition: transform .5s var(--ease);
+}
+@media (hover: hover) { .rainbtn:hover::after { transform: rotate(180deg); } }
+.rainbtn.spin::after { animation: cyc .5s var(--ease); }
+@keyframes cyc { from { rotate: 0deg; } to { rotate: 360deg; } }
 .psst {
-  font: 500 10.5px/1 var(--mono); color: var(--accent);
+  font: 500 10.5px/1 var(--mono); white-space: nowrap; color: var(--accent);
   opacity: 0; transform: translateX(6px); transition: opacity .4s var(--ease), transform .4s var(--ease);
   pointer-events: none;
 }
