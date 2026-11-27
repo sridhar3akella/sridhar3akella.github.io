@@ -28,18 +28,26 @@
 
   /* ---------- hero entrance ---------- */
   var hero = document.querySelector('.hero');
+  // one choreographed sequence: tagline -> name -> role -> intro -> buttons, panel in parallel, numbers last
+  var ORDER_MS = [['.kicker', 0], ['.panel', 220], ['.role', 520], ['.hero__lede', 640], ['.hero__cta', 760]];
   function startHero() {
-    hero.classList.add('in');
-    hero.querySelectorAll('.rv').forEach(function (el, i) {
-      el.style.setProperty('--d', (250 + i * 110) + 'ms');
-      el.classList.add('in');
+    ORDER_MS.forEach(function (o) { var el = hero.querySelector(o[0]); if (el) el.style.setProperty('--d', o[1] + 'ms'); });
+    hero.querySelectorAll('.kpi').forEach(function (el, i) { el.style.setProperty('--d', (950 + i * 90) + 'ms'); });
+    requestAnimationFrame(function () {
+      hero.classList.add('in');
+      hero.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
     });
-    setTimeout(function () { hero.querySelectorAll('.num').forEach(countUp); }, reduce ? 0 : 900);
+    setTimeout(function () { hero.querySelectorAll('.num').forEach(countUp); }, reduce ? 0 : 1100);
   }
   var heroStarted = false;
   function go() { if (!heroStarted) { heroStarted = true; startHero(); } }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
-  setTimeout(go, 1200);
+  // wait for fonts and the illustration to be ready (so nothing pops in late), but never longer than ~0.9s
+  var spriteImg = document.querySelector('.sprite--formal');
+  Promise.all([
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    spriteImg && spriteImg.decode ? spriteImg.decode().catch(function () {}) : Promise.resolve()
+  ]).then(go);
+  setTimeout(go, 900);
 
 
   /* ---------- the rain: bills by default; the little button cycles it ---------- */
@@ -81,8 +89,9 @@
     buildRain(); setBtn();
     // a little nudge so people find it (works on phones, which have no hover)
     if (psst && !reduce) {
-      setTimeout(function () { psst.classList.add('show'); }, 3800);
-      setTimeout(function () { psst.classList.remove('show'); }, 7800);
+      setTimeout(function () { psst.classList.add('show'); rainBtn.classList.add('wiggle'); }, 2000);
+      setTimeout(function () { rainBtn.classList.remove('wiggle'); }, 3000);
+      setTimeout(function () { psst.classList.remove('show'); }, 6500);
     }
     rainBtn.addEventListener('click', function () {
       kind = ORDER[(ORDER.indexOf(kind) + 1) % ORDER.length];
@@ -114,7 +123,7 @@
   var alertEl = document.querySelector('.alert');
   if (alertEl) {
     var hideAlert = function () { alertEl.classList.remove('show'); };
-    setTimeout(function () { alertEl.classList.add('show'); }, reduce ? 300 : 1100);
+    setTimeout(function () { alertEl.classList.add('show'); }, reduce ? 300 : 1500);
     var alertT = setTimeout(hideAlert, 7000);
     alertEl.querySelector('.alert__x').addEventListener('click', function () { clearTimeout(alertT); hideAlert(); });
   }
