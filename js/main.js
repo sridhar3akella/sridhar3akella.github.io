@@ -64,7 +64,7 @@
   try { var saved = localStorage.getItem('sa-rain'); if (KINDS[saved]) kind = saved; } catch (e) {}
   function buildRain() {
     if (!rainEl || reduce) return;
-    var n = innerWidth < 700 ? 8 : 14, html = '';
+    var n = kind === 'sneaker' ? (innerWidth < 700 ? 3 : 6) : (innerWidth < 700 ? 5 : 9), html = '';
     for (var i = 0; i < n; i++) {
       var w = kind === 'bill' ? 34 + Math.random() * 18 : kind === 'sneaker' ? 30 + Math.random() * 14 : 22 + Math.random() * 12;
       html += '<span class="drop" style="--x:' + (Math.random() * 96).toFixed(1) + '%;--w:' + w.toFixed(0) + 'px;' +
@@ -84,20 +84,12 @@
     rainBtn.setAttribute('aria-label', 'Now falling: ' + LABELS[kind] + '. Switch to ' + LABELS[next].toLowerCase());
     rainBtn.title = 'Switch to ' + LABELS[next].toLowerCase();
   }
-  var psst = document.querySelector('.psst');
   if (rainEl && rainBtn) {
     buildRain(); setBtn();
-    // a little nudge so people find it (works on phones, which have no hover)
-    if (psst && !reduce) {
-      setTimeout(function () { psst.classList.add('show'); rainBtn.classList.add('wiggle'); }, 1100);
-      setTimeout(function () { rainBtn.classList.remove('wiggle'); }, 2100);
-      setTimeout(function () { psst.classList.remove('show'); }, 6500);
-    }
     rainBtn.addEventListener('click', function () {
       kind = ORDER[(ORDER.indexOf(kind) + 1) % ORDER.length];
       try { localStorage.setItem('sa-rain', kind); } catch (e) {}
       rainEl.classList.add('swap');
-      if (psst) psst.classList.remove('show');
       rainBtn.classList.add('spin'); setTimeout(function () { rainBtn.classList.remove('spin'); }, 500);
       setTimeout(function () { buildRain(); rainEl.classList.remove('swap'); setBtn(); }, 350);
     });
