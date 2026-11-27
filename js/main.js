@@ -41,7 +41,50 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
   setTimeout(go, 1200);
 
-  /* ---------- rotating role with scramble ---------- */
+
+  /* ---------- the rain: bills by default; the little button cycles it ---------- */
+  var KINDS = {
+    bill: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'%3E%3Crect x='1' y='1' width='62' height='30' rx='3' fill='%2386b56a' stroke='%23476b34' stroke-width='2'/%3E%3Crect x='6' y='5' width='52' height='22' rx='2' fill='none' stroke='%23e6f0d8' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='16' r='8' fill='%23e6f0d8'/%3E%3Ctext x='32' y='20.5' font-family='Georgia,serif' font-size='12' font-weight='700' text-anchor='middle' fill='%23476b34'%3E%24%3C/text%3E%3C/svg%3E\")",
+    cricket: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23b3241c'/%3E%3Ccircle cx='14' cy='13' r='6' fill='%23ffffff' opacity='.18'/%3E%3Cpath d='M9 6c7 7 7 21 0 28M31 6c-7 7-7 21 0 28' fill='none' stroke='%23f5efe4' stroke-width='1.6' stroke-dasharray='2 2'/%3E%3C/svg%3E\")",
+    basketball: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23e57a2e' stroke='%23422' stroke-width='1.6'/%3E%3Cpath d='M2 20h36M20 2v36M7 7c6 5 6 21 0 26M33 7c-6 5-6 21 0 26' fill='none' stroke='%23422' stroke-width='1.6'/%3E%3C/svg%3E\")"
+  };
+  var ORDER = ['bill', 'cricket', 'basketball'];
+  var rainEl = document.querySelector('.rain');
+  var rainBtn = document.querySelector('.rainbtn');
+  var kind = 'bill';
+  try { var saved = localStorage.getItem('sa-rain'); if (KINDS[saved]) kind = saved; } catch (e) {}
+  function buildRain() {
+    if (!rainEl || reduce) return;
+    var n = innerWidth < 700 ? 8 : 14, html = '';
+    for (var i = 0; i < n; i++) {
+      var w = kind === 'bill' ? 34 + Math.random() * 18 : 16 + Math.random() * 12;
+      html += '<span class="drop" style="--x:' + (Math.random() * 96).toFixed(1) + '%;--w:' + w.toFixed(0) + 'px;' +
+        '--t:' + (9 + Math.random() * 8).toFixed(1) + 's;--dl:-' + (Math.random() * 16).toFixed(1) + 's;' +
+        '--st:' + (2.4 + Math.random() * 2).toFixed(1) + 's;--r:' + (kind === 'bill' ? 28 : 160).toFixed(0) + 'deg;' +
+        '--o:' + (0.35 + Math.random() * 0.3).toFixed(2) + '"><i></i></span>';
+    }
+    rainEl.style.setProperty('--img', KINDS[kind]);
+    rainEl.style.setProperty('--h', hero.offsetHeight + 'px');
+    rainEl.dataset.kind = kind;
+    rainEl.innerHTML = html;
+  }
+  function setBtn() {
+    var next = ORDER[(ORDER.indexOf(kind) + 1) % ORDER.length];
+    rainBtn.style.setProperty('--img', KINDS[next]);
+  }
+  if (rainEl && rainBtn) {
+    buildRain(); setBtn();
+    rainBtn.addEventListener('click', function () {
+      kind = ORDER[(ORDER.indexOf(kind) + 1) % ORDER.length];
+      try { localStorage.setItem('sa-rain', kind); } catch (e) {}
+      rainEl.classList.add('swap');
+      setTimeout(function () { buildRain(); rainEl.classList.remove('swap'); setBtn(); }, 350);
+    });
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { rainEl.style.setProperty('--h', hero.offsetHeight + 'px'); }, 200); });
+    new IntersectionObserver(function (en) { hero.classList.toggle('paused', !en[0].isIntersecting); }).observe(hero);
+  }
+
+  /* ---------- rotating role ---------- */
   var roleEl = document.querySelector('.role__text');
   if (roleEl && !reduce) {
     var roles = roleEl.dataset.roles.split('|'), ri = 0;

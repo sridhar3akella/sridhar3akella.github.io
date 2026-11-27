@@ -129,7 +129,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- buttons: offset-shadow, like a pressed ledger stamp ---------- */
 .btn {
-  --sh: var(--accent);
+  --sh: var(--ink);
   display: inline-flex; align-items: center; gap: 10px;
   height: 48px; padding: 0 22px; border-radius: var(--r);
   background: var(--ink); color: var(--on-ink);
@@ -142,7 +142,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--sh); }
 .btn__ic { font-family: var(--mono); transition: transform .3s var(--ease); }
 .btn:hover .btn__ic { transform: translateY(2px); }
-.btn--ghost { background: transparent; color: var(--ink); --sh: var(--ink); }
+.btn--ghost { background: transparent; color: var(--ink); --sh: var(--accent); }
+.hero__cta .btn:not(.btn--ghost), .contact__actions .btn:not(.btn--ghost) { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn--ghost:hover .btn__ic { transform: translate(2px, -2px); }
 .btn--sm { height: 38px; padding: 0 16px; font-size: 14px; box-shadow: 2px 2px 0 var(--sh); }
 .btn--lg { height: 58px; padding: 0 28px; font-size: 16px; }
@@ -184,7 +185,7 @@ section { position: relative; padding: clamp(76px, 9vw, 128px) var(--gut); }
 /* a highlighter stroke drawn under the surname */
 .ln:nth-child(2) .ln__in::after {
   content: ""; position: absolute; left: -.04em; right: -.06em; bottom: .16em; height: .26em; z-index: -1;
-  background: var(--accent-soft); border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 2px;
   transform: scaleX(0); transform-origin: left; transition: transform .9s var(--snap) .9s;
 }
 .hero.in .ln:nth-child(2) .ln__in::after { transform: scaleX(1); }
@@ -202,7 +203,7 @@ section { position: relative; padding: clamp(76px, 9vw, 128px) var(--gut); }
   display: grid; grid-template-rows: auto 1fr;
   aspect-ratio: 1 / .98; max-height: 76svh; width: 100%; justify-self: end;
   border: 1px solid var(--line); border-radius: 10px;
-  background: color-mix(in srgb, var(--card) 80%, transparent);
+  background: var(--card);
   box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .35);
   overflow: hidden;
 }
@@ -404,7 +405,7 @@ section { position: relative; padding: clamp(76px, 9vw, 128px) var(--gut); }
   position: relative;
 }
 .entry::before { content: ""; position: absolute; left: -14px; top: 26px; bottom: 26px; width: 2px; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .4s var(--ease); }
-.entry:hover::before { transform: scaleY(1); }
+@media (hover: hover) { .entry:hover::before { transform: scaleY(1); } }
 .entry__when { padding-top: 6px; font: 400 12.5px/1.3 var(--mono); color: var(--muted); }
 .entry h3 { margin: 0; font: 450 clamp(24px, 2.4vw, 32px)/1.12 var(--serif); letter-spacing: -.015em; }
 .entry__org { margin: 4px 0 0; color: var(--accent); font-size: 14.5px; }
@@ -478,10 +479,11 @@ section { position: relative; padding: clamp(76px, 9vw, 128px) var(--gut); }
 .meter { position: relative; height: 8px; border-radius: 2px; background: var(--line-2); overflow: hidden; }
 .meter i { position: absolute; inset: 0; width: calc(var(--m) * 1%); background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 1.4s var(--snap) .3s; }
 .rating.in .meter i { transform: scaleX(1); }
+.coverage { padding-bottom: clamp(36px, 4vw, 56px); }
 .disclaimer { margin: 22px 0 0; font: 400 11.5px/1.4 var(--mono); color: var(--muted); }
 
 /* ---------- contact ---------- */
-.contact { padding-bottom: clamp(70px, 8vw, 110px); }
+.contact { padding-top: clamp(28px, 3vw, 44px); padding-bottom: clamp(70px, 8vw, 110px); }
 .contact__inner { border-top: 1px solid var(--ink); padding-top: clamp(40px, 5vw, 64px); }
 .contact__title { margin: 0 0 36px; max-width: 16ch; font: 380 clamp(46px, 7.4vw, 112px)/.98 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
 .contact__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 30px; }
@@ -581,3 +583,38 @@ section { position: relative; padding: clamp(76px, 9vw, 128px) var(--gut); }
 .curious ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .curious li { padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; transition: background-color .25s, color .25s, border-color .25s; }
 .curious li:hover { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+
+/* kpi notes */
+.kpi p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+
+/* education icons */
+.entry__tag { display: inline-flex; align-items: center; gap: 6px; }
+.ic { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- the rain (hero easter egg) ---------- */
+.hero > *:not(.rain) { position: relative; z-index: 1; }
+.rain { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.drop { position: absolute; top: -70px; left: var(--x); width: var(--w); height: var(--w); animation: fall var(--t) linear var(--dl) infinite; will-change: transform; }
+.drop i { display: block; width: 100%; height: 100%; background: var(--img) center / contain no-repeat; opacity: var(--o, .5); animation: sway var(--st) ease-in-out var(--dl) infinite alternate; }
+.rain[data-kind="bill"] .drop { --w-scale: 1.7; }
+@keyframes fall { to { transform: translateY(calc(var(--h, 900px) + 140px)); } }
+@keyframes sway { from { transform: translateX(-22px) rotate(calc(var(--r) * -1)); } to { transform: translateX(22px) rotate(var(--r)); } }
+.hero.paused .drop, .hero.paused .drop i { animation-play-state: paused; }
+.rain.swap .drop { opacity: 0; transition: opacity .35s; }
+
+.panel__right { display: inline-flex; align-items: center; gap: 10px; }
+.rainbtn {
+  position: relative; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--bg);
+  display: grid; place-items: center;
+  transition: transform .4s var(--ease), border-color .25s;
+}
+.rainbtn i { width: 16px; height: 16px; background: var(--img) center / contain no-repeat; }
+.rainbtn:hover { border-color: var(--accent); transform: rotate(-20deg) scale(1.12); }
+.rainbtn::after {
+  content: "psst"; position: absolute; right: calc(100% + 6px); top: 50%; translate: 0 -50%;
+  font: 400 10px/1 var(--mono); color: var(--accent); opacity: 0; transition: opacity .3s;
+  pointer-events: none;
+}
+.rainbtn:hover::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .rain { display: none; } }
