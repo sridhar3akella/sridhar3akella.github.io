@@ -131,17 +131,17 @@
     var layer = document.createElement('div');
     layer.className = 'haze';
     document.body.appendChild(layer);
-    for (var i = 0; i < 18; i++) {
+    for (var i = 0; i < 15; i++) {
       var p = document.createElement('span');
       p.className = 'puff';
       var s = 70 + Math.random() * 110;
       p.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + s + 'px;height:' + s + 'px;' +
         '--dx:' + ((Math.random() - 0.3) * 320).toFixed(0) + 'px;--dy:' + (-80 - Math.random() * 260).toFixed(0) + 'px;' +
         '--dl:' + (i * 90 + Math.random() * 120).toFixed(0) + 'ms;--t:' + (2.6 + Math.random() * 1.6).toFixed(2) + 's;' +
-        '--o:' + (0.5 + Math.random() * 0.35).toFixed(2);
+        '--o:' + (0.42 + Math.random() * 0.3).toFixed(2);
       layer.appendChild(p);
     }
-    for (var k = 0; k < 5; k++) {
+    for (var k = 0; k < 3; k++) {
       var l = document.createElement('span');
       l.className = 'leafy';
       l.innerHTML = LEAF;
