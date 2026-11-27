@@ -89,8 +89,8 @@
     buildRain(); setBtn();
     // a little nudge so people find it (works on phones, which have no hover)
     if (psst && !reduce) {
-      setTimeout(function () { psst.classList.add('show'); rainBtn.classList.add('wiggle'); }, 2000);
-      setTimeout(function () { rainBtn.classList.remove('wiggle'); }, 3000);
+      setTimeout(function () { psst.classList.add('show'); rainBtn.classList.add('wiggle'); }, 1100);
+      setTimeout(function () { rainBtn.classList.remove('wiggle'); }, 2100);
       setTimeout(function () { psst.classList.remove('show'); }, 6500);
     }
     rainBtn.addEventListener('click', function () {
