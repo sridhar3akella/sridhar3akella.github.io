@@ -227,12 +227,12 @@
       p.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + s + 'px;height:' + s + 'px;--dx:' + ((Math.random() - 0.3) * 160).toFixed(0) + 'px;--dy:' + (-60 - Math.random() * 120).toFixed(0) + 'px;--dl:' + (i * 120) + 'ms;--t:2.6s;--o:.22';
       layer.appendChild(p);
     }
-    for (var k = 0; k < 26; k++) {
+    for (var k = 0; k < 32; k++) {
       var sp = document.createElement('span'); sp.className = 'gspark';
       sp.textContent = Math.random() > 0.3 ? '✦' : '•';
       var ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3, dist = 50 + Math.random() * 150;
       sp.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;color:' + GREENS[(Math.random() * GREENS.length) | 0] +
-        ';--dx:' + (Math.cos(ang) * dist).toFixed(0) + 'px;--dy:' + (Math.sin(ang) * dist).toFixed(0) + 'px;--sz:' + (9 + Math.random() * 13).toFixed(0) + 'px;--dl:' + (Math.random() * 260).toFixed(0) + 'ms;--rot:' + ((Math.random() - 0.5) * 240).toFixed(0) + 'deg';
+        ';--dx:' + (Math.cos(ang) * dist).toFixed(0) + 'px;--dy:' + (Math.sin(ang) * dist).toFixed(0) + 'px;--sz:' + (12 + Math.random() * 16).toFixed(0) + 'px;--dl:' + (Math.random() * 260).toFixed(0) + 'ms;--rot:' + ((Math.random() - 0.5) * 240).toFixed(0) + 'deg';
       layer.appendChild(sp);
     }
     for (var q = 0; q < 2; q++) {
