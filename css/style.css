@@ -867,3 +867,20 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
   background: var(--ink); color: var(--on-ink); font-size: 10px; box-shadow: 0 0 0 2px var(--bg);
 }
 @media (max-width: 640px) { .sp { left: 10px; bottom: 10px; width: calc(100vw - 20px); } }
+
+/* boop bling: gold chain + paw medallion on the dog */
+.bling {
+  position: absolute; z-index: 3; left: 53.5%; top: 63.6%; width: 19%;
+  pointer-events: none; opacity: 0;
+  transform: translateY(-38%) scale(.9);
+  transition: opacity .25s ease, transform .7s cubic-bezier(.34, 1.56, .64, 1);
+}
+.bling svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 3px 3px rgba(60, 35, 0, .35)); }
+.walker.lit .bling { opacity: 1; transform: none; }
+.bling__medal { transform-box: view-box; transform-origin: 100px 124px; }
+.walker.lit .bling__medal { animation: swing 2.2s cubic-bezier(.36, .07, .19, .97) .35s both; }
+@keyframes swing { 0% { rotate: 22deg; } 25% { rotate: -14deg; } 50% { rotate: 8deg; } 72% { rotate: -4deg; } 100% { rotate: 0deg; } }
+.bling__glint { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.walker.lit .bling__glint { animation: glint 2.8s ease-in-out 1s infinite; }
+@keyframes glint { 0%, 70%, 100% { opacity: 0; scale: .3; } 80% { opacity: 1; scale: 1.1; } 90% { opacity: 0; scale: .6; } }
+@media (prefers-reduced-motion: reduce) { .bling__medal, .bling__glint { animation: none !important; } }

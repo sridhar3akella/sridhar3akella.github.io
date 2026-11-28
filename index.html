@@ -133,6 +133,31 @@
                 <ellipse class="joint__ember" cx="57.2" cy="26.2" rx="3.2" ry="3" fill="url(#ember)"/>
               </svg>
             </span>
+            <span class="bling" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs>
+                  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#f1c24a"/><stop offset=".7" stop-color="#c98d16"/><stop offset="1" stop-color="#8a5a06"/></linearGradient>
+                  <radialGradient id="medal" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff6cf"/><stop offset=".35" stop-color="#f3c64f"/><stop offset=".8" stop-color="#c58a14"/><stop offset="1" stop-color="#7d5205"/></radialGradient>
+                </defs>
+                <g class="bling__chain">
+                  <path d="M22,38 C26,150 174,150 178,38" fill="none" stroke="#6b4504" stroke-width="15" stroke-linecap="round"/>
+                  <path d="M22,38 C26,150 174,150 178,38" fill="none" stroke="url(#gold)" stroke-width="12.5" stroke-linecap="round"/>
+                  <path d="M22,38 C26,150 174,150 178,38" fill="none" stroke="#8a5a06" stroke-width="12.5" stroke-dasharray="3.5 5.5" stroke-linecap="butt" opacity=".55"/>
+                  <path d="M22,38 C26,150 174,150 178,38" fill="none" stroke="#fff4c4" stroke-width="2.6" stroke-dasharray="4 5" opacity=".75" transform="translate(-1.5,-2.5)"/>
+                </g>
+                <g class="bling__medal">
+                  <path d="M100,124 L100,146" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+                  <circle cx="100" cy="176" r="31" fill="url(#medal)" stroke="#7d5205" stroke-width="3"/>
+                  <circle cx="100" cy="176" r="24" fill="none" stroke="#fff1b8" stroke-width="1.8" stroke-dasharray="2.5 3" opacity=".85"/>
+                  <g fill="#8a5a06" opacity=".9">
+                    <ellipse cx="100" cy="183" rx="10" ry="8"/>
+                    <ellipse cx="88" cy="170.5" rx="4" ry="5"/><ellipse cx="96" cy="164.5" rx="4" ry="5.2"/>
+                    <ellipse cx="104" cy="164.5" rx="4" ry="5.2"/><ellipse cx="112" cy="170.5" rx="4" ry="5"/>
+                  </g>
+                  <path class="bling__glint" d="M82,158 l3,-7 l3,7 l7,3 l-7,3 l-3,7 l-3,-7 l-7,-3z" fill="#fff"/>
+                </g>
+              </svg>
+            </span>
             <button class="dognose" type="button" aria-label="Boop the dog's nose" aria-pressed="false"></button>
           </div>
           <button class="style" type="button" aria-pressed="false" aria-label="Switch to the casual look" title="Switch it up">
