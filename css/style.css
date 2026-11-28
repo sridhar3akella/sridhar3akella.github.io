@@ -755,7 +755,7 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 
 
 .joint {
-  position: absolute; z-index: 3; left: 41.2%; top: 6.9%; width: 12%;
+  position: absolute; z-index: 3; left: 41.2%; top: 6.5%; width: 13.5%;
   transform-origin: 2% 70%; rotate: 10deg;
   opacity: 0; scale: .4; transition: opacity .3s, scale .45s cubic-bezier(.34,1.56,.64,1);
   pointer-events: none;
@@ -884,3 +884,16 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 .walker.lit .bling__glint { animation: glint 2.8s ease-in-out 1s infinite; }
 @keyframes glint { 0%, 70%, 100% { opacity: 0; scale: .3; } 80% { opacity: 1; scale: 1.1; } 90% { opacity: 0; scale: .6; } }
 @media (prefers-reduced-motion: reduce) { .bling__medal, .bling__glint { animation: none !important; } }
+
+/* joint: soft ember glow + an occasional smoke ring, subtle but catches the eye */
+.joint__glow { opacity: 0; }
+.walker.lit .joint__glow { animation: glowpulse 2.4s ease-in-out infinite; }
+@keyframes glowpulse { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
+.joint__ring { fill: none; stroke: color-mix(in srgb, var(--muted) 75%, transparent); stroke-width: 1.1; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.walker.lit .joint__ring { animation: smokering 4.5s ease-out 1.2s infinite; }
+@keyframes smokering {
+  0% { opacity: 0; transform: translate(0, 4px) scale(.5); }
+  15% { opacity: .85; }
+  100% { opacity: 0; transform: translate(-6px, -34px) scale(2.4); }
+}
+@media (prefers-reduced-motion: reduce) { .joint__glow, .joint__ring { animation: none !important; } .walker.lit .joint__glow { opacity: .7; } }

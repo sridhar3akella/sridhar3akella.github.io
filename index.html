@@ -123,14 +123,25 @@
               <svg viewBox="0 0 80 40">
                 <defs>
                   <radialGradient id="ember" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ff8a2a"/><stop offset="1" stop-color="#c3260f"/></radialGradient>
+                  <radialGradient id="emberGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset=".6" stop-color="#ece3d2"/><stop offset="1" stop-color="#d9ccb5"/></linearGradient>
                 </defs>
                 <g class="joint__smoke">
-                  <path d="M58 22 C54 14 64 10 58 2"/><path d="M61 22 C66 14 56 9 63 0"/><path d="M56 22 C50 16 60 12 54 4"/>
+                  <path d="M60 20 C56 13 65 9 59 1"/><path d="M63 20 C68 13 58 8 64 -1"/><path d="M58 20 C52 14 62 10 55 3"/>
                 </g>
-                <path d="M2 26 L56 23.5 L57 29 L3 31 Z" fill="#f4efe4" stroke="#6b5f52" stroke-width=".8" stroke-linejoin="round"/>
-                <path d="M2 26 L10 25.6 L10.6 30.6 L3 31 Z" fill="#c9a27a"/>
-                <path d="M20 25.2 L21 30.2 M34 24.6 L34.8 29.6" stroke="#d9d0c2" stroke-width=".6"/>
-                <ellipse class="joint__ember" cx="57.2" cy="26.2" rx="3.2" ry="3" fill="url(#ember)"/>
+                <ellipse class="joint__ring" cx="61" cy="14" rx="4" ry="2.4"/>
+                <circle class="joint__glow" cx="60.5" cy="25.5" r="9" fill="url(#emberGlow)"/>
+                <!-- cone: narrow at the lips, wider at the lit end -->
+                <path d="M3 26.6 L55 22.4 Q58 22.6 58.4 25.4 Q58 28.4 55 28.8 L3 29.4 Z" fill="url(#paper)" stroke="#7a6a55" stroke-width=".7" stroke-linejoin="round"/>
+                <!-- rolled card tip at the lips (spiral, not a filter) -->
+                <path d="M3 26.6 L9.5 26.2 L9.5 29.3 L3 29.4 Z" fill="#f3eee4" stroke="#7a6a55" stroke-width=".6"/>
+                <path d="M4.6 26.5 C5.6 27.4 5.6 28.6 4.6 29.4 M6.6 26.4 C7.6 27.3 7.6 28.6 6.6 29.4" stroke="#b9ab94" stroke-width=".5" fill="none"/>
+                <!-- crinkles + green flecks through the paper -->
+                <path d="M16 25.6 l1.2 3.4 M27 24.8 l1.4 4 M39 24 l1.2 4.6 M48 23.2 l1.4 5.2" stroke="#cdbfa6" stroke-width=".5"/>
+                <g fill="#6f9a4a" opacity=".55"><circle cx="22" cy="27.6" r=".7"/><circle cx="33" cy="26.4" r=".6"/><circle cx="44" cy="27.4" r=".8"/><circle cx="51" cy="25.4" r=".6"/><circle cx="30" cy="28.2" r=".5"/></g>
+                <!-- twisted, burning end -->
+                <ellipse class="joint__ember" cx="58.6" cy="25.6" rx="3" ry="3.3" fill="url(#ember)"/>
+                <path d="M58.6 22.4 q1.6 -1.8 3.4 -1.2" stroke="#3a2a1d" stroke-width=".9" fill="none" stroke-linecap="round"/>
               </svg>
             </span>
             <span class="bling" aria-hidden="true">
