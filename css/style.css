@@ -642,7 +642,17 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 .skills .footnote { margin-top: 14px; }
 
 /* timeline: scroll sideways on narrow screens */
-.gantt__hint { display: none; margin: 0 0 10px; font: 400 11.5px/1 var(--mono); color: var(--accent); }
+.gantt { position: relative; }
+.g-row { cursor: pointer; outline: none; }
+@media (hover: hover) { .g-row:hover { background: var(--accent-soft); } .g-row:hover .g-lab { color: var(--ink); } .g-row:hover .g-bar.work { background: var(--accent); } .g-row:hover .g-bar.edu { border-color: var(--accent); } }
+.g-row:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.g-bar { cursor: pointer; }
+.gantt__legend .tip { opacity: .8; }
+.tip--m { display: none; }
+@media (hover: none) { .tip--m { display: inline; } .tip--d { display: none; } }
+.entry.flash { background: var(--accent-soft); }
+.entry.flash::before { transform: scaleY(1); }
+.gantt__nudge { display: none; }
 .gantt__scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 
 @media (max-width: 640px) {
@@ -654,7 +664,14 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
   .bar__t { grid-area: t; }
   .bars { gap: 16px; padding-bottom: 6px; }
   .bars__axis { display: none; }
-  .gantt__hint { display: block; }
+  .gantt__nudge {
+    display: inline-flex; align-items: center; gap: 4px; position: absolute; z-index: 3; left: 14px; bottom: 13px;
+    padding: 3px 0; font: 400 10.5px/1 var(--mono); color: var(--accent);
+    pointer-events: none; animation: nudge 1.6s ease-in-out infinite; transition: opacity .4s;
+  }
+  .gantt__nudge b { font-weight: 600; font-size: 13px; line-height: .8; }
+  .gantt.seen .gantt__nudge { opacity: 0; animation: none; }
+  .gantt__legend .tip { display: none; }
   .gantt__inner { min-width: 640px; }
   .gantt__axis, .gantt__legend { margin-left: 150px !important; }
   .g-row { grid-template-columns: 150px minmax(0, 1fr) !important; }
@@ -897,3 +914,4 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
   100% { opacity: 0; transform: translate(-6px, -34px) scale(2.4); }
 }
 @media (prefers-reduced-motion: reduce) { .joint__glow, .joint__ring { animation: none !important; } .walker.lit .joint__glow { opacity: .7; } }
+@keyframes nudge { 0%,100% { translate: 0 0; } 50% { translate: -4px 0; } }

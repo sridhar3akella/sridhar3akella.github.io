@@ -241,6 +241,46 @@
   function gEnd() { if (gs && gs.scrollWidth > gs.clientWidth) gs.scrollLeft = gs.scrollWidth; }
   gEnd(); window.addEventListener('load', gEnd);
 
+  /* ---------- timeline: swipe nudge + one-time peek on phones ---------- */
+  var gWrap = document.querySelector('.gantt');
+  if (gs && gWrap) {
+    gs.addEventListener('scroll', function () {
+      if (gs.scrollWidth - gs.clientWidth - gs.scrollLeft > 24) gWrap.classList.add('seen');
+    }, { passive: true });
+    if (!reduce && 'IntersectionObserver' in window) {
+      var peekIO = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting || gs.scrollWidth <= gs.clientWidth + 4) return;
+        peekIO.disconnect();
+        setTimeout(function () {
+          var end = gs.scrollWidth;
+          gs.scrollTo({ left: end - 70, behavior: 'smooth' });
+          setTimeout(function () { gs.scrollTo({ left: end, behavior: 'smooth' }); setTimeout(function () { gWrap.classList.remove('seen'); }, 500); }, 650);
+        }, 900);
+      }, { threshold: 0.6 });
+      peekIO.observe(gWrap);
+    }
+  }
+
+  /* ---------- timeline: click a row / bar to jump to that role ---------- */
+  function jumpTo(en) {
+    if (!en) return;
+    if (lenis) lenis.scrollTo(en, { offset: -110, duration: 1.2 });
+    else en.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    document.querySelectorAll('.entry.flash').forEach(function (x) { x.classList.remove('flash'); });
+    setTimeout(function () { en.classList.add('in', 'flash'); setTimeout(function () { en.classList.remove('flash'); }, 1800); }, reduce ? 0 : 700);
+  }
+  document.querySelectorAll('.g-row').forEach(function (row) {
+    var ens = Array.prototype.slice.call(document.querySelectorAll('.entry[data-k="' + row.dataset.k + '"]'));
+    var bars = Array.prototype.slice.call(row.querySelectorAll('.g-bar'));
+    function go(e) {
+      var i = bars.indexOf(e && e.target), en = ens[0];
+      if (i > -1 && bars.length === ens.length) en = ens[ens.length - 1 - i]; /* bars run old→new, ledger new→old */
+      jumpTo(en);
+    }
+    row.addEventListener('click', go);
+    row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+
   /* ---------- career: link ledger rows to gantt rows ---------- */
   var gRows = {};
   document.querySelectorAll('.g-row').forEach(function (r) { gRows[r.dataset.k] = r; });
