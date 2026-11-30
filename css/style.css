@@ -653,7 +653,8 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 .entry.flash { background: var(--accent-soft); }
 .entry.flash::before { transform: scaleY(1); }
 .gantt__nudge { display: none; }
-.gantt__scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.gantt__scroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.gantt__scroll::-webkit-scrollbar { display: none; }
 
 @media (max-width: 640px) {
   .lead { font-size: 20px; }
