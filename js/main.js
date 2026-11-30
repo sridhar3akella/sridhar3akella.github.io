@@ -389,6 +389,10 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  /* pause the ticker while it is off-screen */
+  var tk = document.querySelector('.ticker');
+  if (tk && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { tk.classList.toggle('is-off', !es[0].isIntersecting); }).observe(tk);
+
   var links = document.querySelectorAll('.nav__links a');
   var secIO = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
@@ -400,12 +404,16 @@
   /* ---------- sprite parallax (desktop) ---------- */
   if (fine && !reduce) {
     var sprites = document.querySelectorAll('.walker'), spx = 0, spT = 0;
-    window.addEventListener('mousemove', function (e) { spT = (e.clientX / innerWidth - 0.5) * 14; }, { passive: true });
-    (function sp() {
+    var spRun = false;
+    function sp() {
       spx += (spT - spx) * 0.06;
-      if (Math.abs(spT - spx) > 0.01) sprites.forEach(function (s) { s.style.setProperty('--px', spx.toFixed(2) + 'px'); });
-      requestAnimationFrame(sp);
-    })();
+      sprites.forEach(function (s) { s.style.setProperty('--px', spx.toFixed(2) + 'px'); });
+      if (Math.abs(spT - spx) > 0.02) requestAnimationFrame(sp); else spRun = false; /* idle when the mouse rests */
+    }
+    window.addEventListener('mousemove', function (e) {
+      spT = (e.clientX / innerWidth - 0.5) * 14;
+      if (!spRun) { spRun = true; requestAnimationFrame(sp); }
+    }, { passive: true });
   }
 
   /* ---------- theme: a scanner sweep ---------- */

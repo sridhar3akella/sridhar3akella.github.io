@@ -766,9 +766,10 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 /* ---------- boop the dog: joint + Still D.R.E. ---------- */
 .dognose {
   position: absolute; z-index: 3; left: 55.6%; top: 54.4%; width: 7%; aspect-ratio: 1;
-  translate: -50% -50%; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  translate: -50% -50%; border-radius: 50%; cursor: default; -webkit-tap-highlight-color: transparent; /* a secret: no pointer change */
 }
 .dognose::before { content: ""; position: absolute; inset: -6px; }
+.dognose:focus { outline: none; }
 
 
 .joint {
@@ -781,11 +782,6 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 .walker.lit .joint { opacity: 1; scale: 1; }
 .joint__ember { animation: ember 1.4s ease-in-out infinite; }
 @keyframes ember { 0%, 100% { opacity: 1; } 40% { opacity: .65; } 70% { opacity: .9; } }
-.joint__smoke path { fill: none; stroke: color-mix(in srgb, var(--muted) 70%, transparent); stroke-width: 1.4; stroke-linecap: round; opacity: 0; }
-.walker.lit .joint__smoke path { animation: smoke 3s ease-out infinite; }
-.walker.lit .joint__smoke path:nth-child(2) { animation-delay: 1s; }
-.walker.lit .joint__smoke path:nth-child(3) { animation-delay: 2s; }
-@keyframes smoke { 0% { opacity: 0; transform: translateY(6px); } 25% { opacity: .9; } 100% { opacity: 0; transform: translateY(-16px); } }
 
 .np {
   position: fixed; z-index: 120; left: 16px; bottom: 16px; width: 248px;
@@ -915,3 +911,16 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 }
 @media (prefers-reduced-motion: reduce) { .joint__glow, .joint__ring { animation: none !important; } .walker.lit .joint__glow { opacity: .7; } }
 @keyframes nudge { 0%,100% { translate: 0 0; } 50% { translate: -4px 0; } }
+
+/* ---------- performance ---------- */
+.ticker.is-off .ticker__track { animation-play-state: paused; }
+.paper { transform: translateZ(0); }
+
+/* ---------- desktop rhythm: tighter sections, less dead space ---------- */
+@media (min-width: 901px) {
+  section { padding-block: clamp(48px, 4.4vw, 66px); }
+  .sec-head { margin-bottom: clamp(26px, 2.6vw, 38px); }
+  .gantt { margin-bottom: 30px; }
+  .contact { padding-bottom: clamp(56px, 4.6vw, 72px); }
+  .about__photo { position: sticky; top: 96px; } /* photo rides along beside the long skills column */
+}
