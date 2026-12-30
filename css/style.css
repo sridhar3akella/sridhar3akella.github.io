@@ -143,6 +143,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn:hover .btn__ic { transform: translateY(2px); }
 .btn--ghost { background: transparent; color: var(--ink); --sh: var(--accent); }
 .hero__cta .btn:not(.btn--ghost), .contact__actions .btn:not(.btn--ghost) { background: var(--accent); border-color: var(--accent); color: #fff; }
+[data-theme="dark"] .hero__cta .btn:not(.btn--ghost), [data-theme="dark"] .contact__actions .btn:not(.btn--ghost) { color: var(--on-ink); }
 .btn--ghost:hover .btn__ic { transform: translate(2px, -2px); }
 .btn--sm { height: 38px; padding: 0 16px; font-size: 14px; box-shadow: 2px 2px 0 var(--sh); }
 .btn--lg { height: 58px; padding: 0 28px; font-size: 16px; }
@@ -270,7 +271,7 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 .ticker span { display: inline-flex; align-items: baseline; gap: 8px; padding: 13px 26px; border-right: 1px solid color-mix(in srgb, var(--on-ink) 14%, transparent); font: 500 12.5px/1 var(--mono); letter-spacing: .04em; white-space: nowrap; }
 .ticker em { font-style: normal; font-weight: 400; }
 [data-theme="light"] .ticker .up { color: #7fdca6; }
-[data-theme="dark"] .ticker .up { color: #1d7a47; }
+[data-theme="dark"] .ticker .up { color: #155f36; }
 .ticker:hover .ticker__track { animation-play-state: paused; }
 @keyframes tick { to { transform: translateX(-50%); } }
 
@@ -567,7 +568,7 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 .curious li:hover { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 
 /* kpi notes */
-.kpi p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.kpi dd.kpi__note { font: 400 13px/1.6 var(--sans); letter-spacing: normal; margin: 6px 0 0; color: var(--muted); }
 
 /* ---------- the rain (hero easter egg) ---------- */
 .hero > *:not(.rain) { position: relative; z-index: 1; }
@@ -618,7 +619,6 @@ section { position: relative; padding: clamp(52px, 6.5vw, 96px) var(--gut); }
 @media (hover: hover) { .g-row:hover { background: var(--accent-soft); } .g-row:hover .g-lab { color: var(--ink); } .g-row:hover .g-bar.work { background: var(--accent); } .g-row:hover .g-bar.edu { border-color: var(--accent); } }
 .g-row:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 .g-bar { cursor: pointer; }
-.gantt__legend .tip { opacity: .8; }
 .tip--m { display: none; }
 @media (hover: none) { .tip--m { display: inline; } .tip--d { display: none; } }
 .entry.flash { background: var(--accent-soft); }
