@@ -299,7 +299,7 @@
     btn.addEventListener('click', function () {
       var f = btn.dataset.f;
       document.querySelectorAll('.filters button').forEach(function (b) {
-        var on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on);
+        var on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
       });
       var first = new Map();
       cards.forEach(function (c) { if (!c.classList.contains('is-out')) first.set(c, c.getBoundingClientRect()); });
@@ -345,12 +345,14 @@
     lb.hidden = false;
     requestAnimationFrame(function () { lb.classList.add('open'); });
     if (lenis) lenis.stop();
+    root.style.overflow = 'hidden';
     lb.querySelector('.lb__x').focus();
   }
   function lbClose() {
     lb.classList.remove('open');
     setTimeout(function () { lb.hidden = true; }, 300);
     if (lenis) lenis.start();
+    root.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
   cards.forEach(function (c) { c.querySelector('.card__img').addEventListener('click', function () { lbOpen(c); }); });
