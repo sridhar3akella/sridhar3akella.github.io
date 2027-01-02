@@ -58,7 +58,15 @@
   /* ---------- style switch: suited up <-> weekend ---------- */
   var styleBtn = document.querySelector('.style'), panel = document.querySelector('.panel');
   if (styleBtn && panel) {
+    // the second outfit is not seen until the button is tapped, so it waits for everything else
+    var casualImg = panel.querySelector('.sprite--casual');
+    var fetchCasual = function () {
+      if (casualImg.src) return;
+      casualImg.srcset = casualImg.dataset.srcset; casualImg.src = casualImg.dataset.src;
+    };
+    if (document.readyState === 'complete') fetchCasual(); else window.addEventListener('load', fetchCasual);
     styleBtn.addEventListener('click', function () {
+      fetchCasual();
       var casual = !panel.classList.contains('casual');
       panel.classList.toggle('casual', casual);
       panel.classList.add('used');
