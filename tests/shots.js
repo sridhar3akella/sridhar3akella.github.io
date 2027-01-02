@@ -18,6 +18,7 @@ const server = http.createServer((q, r) => {
     await page.route(/googletagmanager|spotify/, r => r.abort());
     await page.goto('http://localhost:' + server.address().port + '/');
     await page.waitForSelector('.hero.in');
+    await page.addStyleTag({ content: '.skip, .nav, .progress { display: none !important; }' }); // fixed bars would sit across the pictures
     for (const s of ['.hero', '#about', '#stack', '#career', '#work', '#coverage', '#contact']) {
       await page.locator(s).scrollIntoViewIfNeeded(); await page.waitForTimeout(900);
       await page.locator(s).screenshot({ path: path.join(OUT, `${name}-${s.slice(1)}.png`) });

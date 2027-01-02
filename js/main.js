@@ -178,7 +178,7 @@
   var lb = document.querySelector('.lb');
   var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb__cap'), lbLink = lb.querySelector('.lb__link');
   var lbPrev = lb.querySelector('.lb__prev'), lbNext = lb.querySelector('.lb__next');
-  var lbList = [], lbIdx = 0, lbTitle = '', lastFocus = null;
+  var lbList = [], lbIdx = 0, lbTitle = '', lastFocus = null, lbTimer = 0, lbOpenedAt = 0;
   function lbShow() {
     lbImg.src = lbList[lbIdx];
     lbImg.alt = lbTitle;
@@ -195,6 +195,8 @@
     if (live) lbLink.href = live.href;
     lbLink.hidden = !live;
     lbShow();
+    clearTimeout(lbTimer); // a close that has not finished must not hide this one
+    lbOpenedAt = Date.now();
     lb.hidden = false;
     requestAnimationFrame(function () { lb.classList.add('open'); });
     if (lenis) lenis.stop();
@@ -203,14 +205,15 @@
   }
   function lbClose() {
     lb.classList.remove('open');
-    setTimeout(function () { lb.hidden = true; }, 300);
+    lbTimer = setTimeout(function () { lb.hidden = true; }, 300);
     if (lenis) lenis.start();
     root.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
   cards.forEach(function (c) { c.querySelector('.card__img').addEventListener('click', function () { lbOpen(c); }); });
   lb.querySelector('.lb__x').addEventListener('click', lbClose);
-  lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+  // the second half of a double click on a picture lands on the backdrop: that is not a wish to close
+  lb.addEventListener('click', function (e) { if (e.target === lb && Date.now() - lbOpenedAt > 500) lbClose(); });
   lbPrev.addEventListener('click', function () { if (lbIdx > 0) { lbIdx--; lbShow(); } });
   lbNext.addEventListener('click', function () { if (lbIdx < lbList.length - 1) { lbIdx++; lbShow(); } });
   document.addEventListener('keydown', function (e) {

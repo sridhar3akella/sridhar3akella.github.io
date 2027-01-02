@@ -19,7 +19,7 @@
   var rainEl = document.querySelector('.rain');
   var rainBtn = document.querySelector('.rainbtn');
   var kind = 'bill';
-  try { var saved = localStorage.getItem('sa-rain'); if (KINDS[saved]) kind = saved; } catch (e) {}
+  try { var saved = localStorage.getItem('sa-rain'); if (ORDER.indexOf(saved) > -1) kind = saved; } catch (e) {}
   function buildRain() {
     if (!rainEl || reduce) return;
     var n = kind === 'sneaker' ? (innerWidth < 700 ? 3 : 6) : (innerWidth < 700 ? 5 : 9), html = '';

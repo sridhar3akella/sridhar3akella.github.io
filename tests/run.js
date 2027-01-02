@@ -14,14 +14,8 @@ const server = http.createServer((q, r) => {
   r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'text/plain' }); r.end(fs.readFileSync(f));
 });
 
-// Real bugs found on 2027-01-02 and not fixed yet. They are reported, not hidden:
-// remove a name from this list when its bug is fixed.
-const KNOWN = new Set([
-  'a double click on a project picture leaves the preview open',
-  'reopening a preview straight after closing it shows it',
-  'booping again while the Spotify player is still loading does not crash',
-  'a junk saved theme or rain choice falls back to the default'
-]);
+// A real bug that is not fixed yet goes here by its check's name. It is reported, not hidden.
+const KNOWN = new Set([]);
 
 let browser, base, failed = 0, passed = 0, known = 0;
 function check(name, ok, detail) {
@@ -125,6 +119,9 @@ const FLOWS = {
     await page.keyboard.press('Escape'); await wait(page, 500);
     await first.click(); await wait(page, 400); await page.keyboard.press('Escape'); await wait(page, 50); await click(page, '.card__img'); await wait(page, 700);
     check('reopening a preview straight after closing it shows it', (await state()).shown);
+    await page.keyboard.press('Escape'); await wait(page, 500);
+    await first.click(); await wait(page, 700); await page.mouse.click(5, 400); await wait(page, 450);
+    check('a click outside the picture still closes the preview', !(await state()).shown);
     check('no script errors in the projects', !errors.length, errors);
     await ctx.close();
   },
@@ -207,6 +204,13 @@ const FLOWS = {
     check('no script errors so far', !errors.length, errors);
     await click(page, '.dognose'); await wait(page, 300);
     check('booping again while the Spotify player is still loading does not crash', !errors.length, errors);
+    // closed before the player is ready: it must stay quiet
+    const quiet = await open();
+    await click(quiet.page, '.dognose'); await wait(quiet.page, 300);
+    await quiet.page.evaluate(() => { window.plays = 0; window.onSpotifyIframeApiReady({ createController(h, o, ready) { h.replaceWith(document.createElement('iframe')); let onReady; ready({ addListener: (n, f) => { onReady = f; }, play: () => window.plays++, pause: () => {} }); window.arrive = () => onReady(); } }); });
+    await click(quiet.page, '.sp__x'); await quiet.page.evaluate(() => window.arrive());
+    check('a player that arrives after closing does not play', await quiet.page.evaluate(() => window.plays) === 0);
+    await quiet.ctx.close();
     await ctx.close();
     const bad = await open({}, () => { localStorage.setItem('sa-theme', 'purple'); localStorage.setItem('sa-rain', 'toString'); });
     check('a junk saved theme or rain choice falls back to the default', await bad.page.evaluate(() => ['light', 'dark'].includes(document.documentElement.dataset.theme) && ['bill', 'cricket', 'basketball', 'sneaker'].includes(document.querySelector('.rain').dataset.kind)));

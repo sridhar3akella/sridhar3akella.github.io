@@ -31,6 +31,8 @@ The axis starts at 2009. A position is `(year - 2009) / span * 100`, where `year
 Pick `span` so "now" lands near 97%. When it changes, change all of: every `--s`/`--e`, the five `--p` axis labels, and `.994`-style "now" number in css/style.css (two places, desktop and phone).
 Print the positions: `node -e "const span=18.5;for(const y of process.argv.slice(1))console.log(y,((y-2009)/span*100).toFixed(1))" 2013 2022.25 2027.02`
 
+A new year only (no new job): the bar that says "Now" ends at the "now" number; the chart tags like "'26 Analytics Lead" are the year it happened and stay. The footer year updates itself.
+
 ## Mistakes to avoid
 - Changing a bar but not its dates, or the reverse. The career test compares them.
 - A new project without changing the filter counts. The projects test compares them.

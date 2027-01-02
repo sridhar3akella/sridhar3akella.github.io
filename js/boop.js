@@ -9,7 +9,7 @@
   var dogNose = document.querySelector('.dognose'), walker = document.querySelector('.walker');
   var sp = document.querySelector('.sp');
   var SPOTIFY_URI = 'spotify:track:503OTo2dSqe7qk76rgsbep'; // Still D.R.E. (2001)
-  var spApi = null, spCtl = null, spWanted = false;
+  var spApi = null, spCtl = null, spWanted = false, spMaking = false;
   function loadSpotify() {
     if (spApi || document.getElementById('sp-api')) return;
     window.onSpotifyIframeApiReady = function (IFrameAPI) { spApi = IFrameAPI; if (spWanted) makeSpotify(); };
@@ -20,10 +20,12 @@
   function makeSpotify() {
     spWanted = false;
     if (spCtl) { spCtl.play(); return; }
+    if (spMaking) return; // already on its way; it plays when it arrives, if still wanted
+    spMaking = true;
     var holder = document.getElementById('sp-embed');
     spApi.createController(holder, { uri: SPOTIFY_URI, width: '100%', height: 80 }, function (ctl) {
       spCtl = ctl;
-      ctl.addListener('ready', function () { ctl.play(); });
+      ctl.addListener('ready', function () { if (walker.classList.contains('lit')) ctl.play(); });
     });
   }
   // green sparkles (and a couple of leaves) out of the boop
