@@ -318,7 +318,9 @@
   function lbOpen(card) {
     lastFocus = document.activeElement;
     lbList = card.dataset.imgs.split('|'); lbIdx = 0; lbTitle = card.querySelector('h3').textContent;
-    if (card.dataset.link) { lbLink.href = card.dataset.link; lbLink.hidden = false; } else { lbLink.hidden = true; }
+    var live = card.querySelector('.card__meta a'); // the card's own link is the one copy of the address
+    if (live) lbLink.href = live.href;
+    lbLink.hidden = !live;
     lbShow();
     lb.hidden = false;
     requestAnimationFrame(function () { lb.classList.add('open'); });
