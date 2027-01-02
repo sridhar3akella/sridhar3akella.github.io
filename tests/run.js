@@ -134,7 +134,10 @@ const FLOWS = {
     // the bars and the written dates are two copies of the same facts: they must agree
     const off = await page.evaluate(() => {
       const M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-      const pct = y => (y - 2009) / 18 * 100, bad = [];
+      // the scale is whatever the axis says it is
+      const marks = [...document.querySelectorAll('.gantt__axis span')].map(x => [+x.textContent, parseFloat(x.style.getPropertyValue('--p'))]);
+      const [[y0, p0], [y1, p1]] = [marks[0], marks[marks.length - 1]];
+      const pct = y => p0 + (y - y0) / (y1 - y0) * (p1 - p0), bad = [];
       document.querySelectorAll('.g-row').forEach(row => {
         const ens = [...document.querySelectorAll(`.entry[data-k="${row.dataset.k}"]`)].reverse(), bars = [...row.querySelectorAll('.g-bar')];
         if (ens.length !== bars.length) return bad.push(row.dataset.k + ': bars and entries differ in number');
