@@ -353,12 +353,11 @@
 
   /* ---------- scroll: progress, nav ---------- */
   var nav = document.querySelector('.nav'), bar = document.querySelector('.progress span');
-  var lastY = window.scrollY, scrolled = null, hidden = null, lastP = -1, ticking = false;
+  var lastY = window.scrollY, hidden = null, lastP = -1, ticking = false;
   function onScroll() {
     var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
     var p = max > 0 ? Math.round((y / max) * 1000) / 1000 : 0;
     if (p !== lastP) { bar.style.setProperty('--p', p); lastP = p; }
-    var s = y > 30; if (s !== scrolled) { nav.classList.toggle('is-scrolled', s); scrolled = s; }
     var h = (y > lastY + 2 && y > 600) ? true : (y < lastY - 2 ? false : hidden);
     if (h !== hidden) { nav.classList.toggle('is-hidden', !!h); hidden = h; }
     lastY = y; ticking = false;
