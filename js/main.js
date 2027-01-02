@@ -11,6 +11,9 @@
     lenis = new window.Lenis({ lerp: 0.11, smoothWheel: true, anchors: { offset: -70 }, autoRaf: true });
   }
 
+  // one turn of the little ↻ badge on a button
+  function spin(btn) { btn.classList.add('spin'); setTimeout(function () { btn.classList.remove('spin'); }, 500); }
+
   /* ---------- hero entrance ---------- */
   var hero = document.querySelector('.hero');
   // one choreographed sequence: tagline -> name -> role -> intro -> buttons, panel in parallel
@@ -40,7 +43,7 @@
     basketball: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23e57a2e' stroke='%23422' stroke-width='1.6'/%3E%3Cpath d='M2 20h36M20 2v36M7 7c6 5 6 21 0 26M33 7c-6 5-6 21 0 26' fill='none' stroke='%23422' stroke-width='1.6'/%3E%3C/svg%3E\")",
     sneaker: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E %3Cpath d='M4 31h54c2 0 3 1 3 3v1c0 2-1 3-3 3H6c-2 0-3-1-3-3v-1c0-2 1-3 1-3z' fill='%23f7f4ee' stroke='%231b1b1b' stroke-width='1.4'/%3E %3Cpath d='M5 31V11c0-3 2-5 5-6l9-3c3-1 5 0 6 3l3 9 14 5c9 3 14 7 15 12H5z' fill='%23c8102e' stroke='%231b1b1b' stroke-width='1.4' stroke-linejoin='round'/%3E %3Cpath d='M11 31V15c5-3 10-2 13 1l4 6c7 2 13 5 17 9z' fill='%23f7f4ee' stroke='%231b1b1b' stroke-width='1.2' stroke-linejoin='round'/%3E %3Cpath d='M40 31c-1-6 3-9 9-8 6 1 9 4 10 8z' fill='%231b1b1b'/%3E %3Cpath d='M5 13c0-4 2-7 6-8l4-1v8c-4 0-7 1-10 3z' fill='%231b1b1b'/%3E %3Cpath d='M21 9l7 3M23 13l7 3M25 17l7 3' stroke='%23f7f4ee' stroke-width='1.6' stroke-linecap='round'/%3E %3Cpath d='M5 31h53' stroke='%231b1b1b' stroke-width='1.2'/%3E %3Cpath d='M8 35h48' stroke='%23c8102e' stroke-width='1.2' stroke-dasharray='2 2'/%3E %3C/svg%3E\")"
   };
-  var ORDER = ['bill', 'cricket', 'basketball', 'sneaker'];
+  var ORDER = Object.keys(KINDS); // the button cycles them in the order written above
   var rainEl = document.querySelector('.rain');
   var rainBtn = document.querySelector('.rainbtn');
   var kind = 'bill';
@@ -73,7 +76,7 @@
       kind = ORDER[(ORDER.indexOf(kind) + 1) % ORDER.length];
       try { localStorage.setItem('sa-rain', kind); } catch (e) {}
       rainEl.classList.add('swap');
-      rainBtn.classList.add('spin'); setTimeout(function () { rainBtn.classList.remove('spin'); }, 500);
+      spin(rainBtn);
       setTimeout(function () { buildRain(); rainEl.classList.remove('swap'); setBtn(); }, 350);
     });
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { rainEl.style.setProperty('--h', hero.offsetHeight + 'px'); }, 200); });
@@ -89,7 +92,7 @@
       panel.classList.add('used');
       styleBtn.setAttribute('aria-pressed', casual);
       styleBtn.setAttribute('aria-label', casual ? 'Switch to the suited-up look' : 'Switch to the casual look');
-      styleBtn.classList.add('spin'); setTimeout(function () { styleBtn.classList.remove('spin'); }, 500);
+      spin(styleBtn);
       if (!reduce) { panel.classList.remove('hop'); void panel.offsetWidth; panel.classList.add('hop'); setTimeout(function () { panel.classList.remove('hop'); }, 600); }
     });
   }
