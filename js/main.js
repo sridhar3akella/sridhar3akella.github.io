@@ -392,12 +392,13 @@
   /* ---------- theme: a scanner sweep ---------- */
   var themeBtn = document.querySelector('.theme');
   var meta = document.querySelector('meta[name="theme-color"]');
+  function paintBrowserBar(t) { if (meta) meta.setAttribute('content', t === 'dark' ? '#0d1014' : '#f3efe6'); } // the page's --bg
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0d1014' : '#f3efe6');
+    paintBrowserBar(t);
     try { localStorage.setItem('sa-theme', t); } catch (e) {}
   }
-  (function () { var t = root.getAttribute('data-theme'); if (meta) meta.setAttribute('content', t === 'dark' ? '#0d1014' : '#f3efe6'); })();
+  paintBrowserBar(root.getAttribute('data-theme'));
   themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     if (document.startViewTransition && !reduce) {
